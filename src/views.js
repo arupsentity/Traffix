@@ -347,7 +347,7 @@ curl -H "Authorization: Bearer YOUR_KEY" ${h(base)}/api/v1/campaigns</pre>
   </div></section>` });
 }
 
-export function adminPage(user, { pending, campaigns, users, link, publisherApplications = [], publisherScript = '' }) {
+export function adminPage(user, { pending, campaigns, users, link, publisherApplications = [], publisherScript = '', adsterraConfigured = false, providerStatus = '' }) {
   return layout({ title: 'Admin', user, app: true, body: `<section class="section tight"><div class="wrap">
     <h1>Admin</h1>
     <h2>Landing page review <span class="muted">(${pending.length})</span></h2>
@@ -363,6 +363,17 @@ export function adminPage(user, { pending, campaigns, users, link, publisherAppl
     <table class="table compact"><thead><tr><th>Campaign</th><th>Owner</th><th>Geo / device</th><th>Range</th><th>Tracking link</th></tr></thead><tbody>
     ${campaigns.map((c) => `<tr><td>${h(c.name)} ${statusChip(c.status)}</td><td>${h(c.email)}</td><td>${h(c.geo)} · ${h(c.device)}${c.countries ? ' · ' + h(c.countries) : ''}</td><td>${fmt(c.daily_min)}–${fmt(c.daily_max)}</td><td><code>${h(link(c.slug))}</code></td></tr>`).join('') || '<tr><td class="muted">None</td></tr>'}
     </tbody></table>
+    <h2>Traffic supplier connection</h2>
+    <div class="card">
+      <div><b>Adsterra advertiser network</b> <span class="chip">${adsterraConfigured ? 'API key configured' : 'Not connected'}</span></div>
+      <p class="muted small">Connect your own Adsterra advertiser account. Your customers will buy credits from Who Send You; supplier spend is paid from your business's Adsterra balance.</p>
+      ${providerStatus === 'connected' ? '<p class="small">API connection successful. The platform can read your advertiser campaign inventory.</p>' : ''}
+      ${providerStatus === 'missing_key' ? '<p class="small">Add ADSTERRA_API_KEY in your hosting environment first.</p>' : ''}
+      ${providerStatus === 'error' ? '<p class="small">Connection failed. Check that the API key is active and the supplier account has API access.</p>' : ''}
+      <form method="post" action="/admin/providers/adsterra/check"><button class="btn sm" ${adsterraConfigured ? '' : 'disabled'}>Test Adsterra connection</button></form>
+      <p class="muted small">Setup: create an Adsterra Advertiser account, generate an API token in Settings → API, then add it to Hostinger as ADSTERRA_API_KEY. Never paste the token into the website or GitHub.</p>
+      <p class="small"><a href="https://adsterra.com/advertisers/" target="_blank" rel="noopener noreferrer">Create advertiser account</a> · <a href="https://adsterra.com/api/" target="_blank" rel="noopener noreferrer">API documentation</a></p>
+    </div>
     <h2>Publisher network applications <span class="muted">(${publisherApplications.length})</span></h2>
     <p class="muted small">Review prospective publisher websites before adding them to the traffic supply network. Approval records interest only; a site must still pass placement, traffic-quality and integration checks before it can receive campaigns.</p>
     ${publisherApplications.length ? publisherApplications.map((p) => `<div class="card review">
