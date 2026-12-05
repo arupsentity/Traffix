@@ -3,7 +3,7 @@ import { PLANS, PLAN_ORDER, GEOS, plan, fmt } from './plans.js';
 export const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const date = (t) => new Date(t).toISOString().slice(0, 10);
 
-const logo = `<a class="logo" href="/" aria-label="Who Send You home"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><defs><linearGradient id="wsyg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><rect width="40" height="40" rx="13" fill="url(#wsyg)"/><path d="M10 20h17m-7-7 7 7-7 7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="2" fill="#C4B5FD"/><circle cx="29" cy="30" r="2" fill="#A5B4FC"/></svg><span>who send you<span class="logo-dot">.</span></span></a>`;
+const logo = `<a class="logo" href="/" aria-label="Who Send You home"><svg viewBox="0 0 44 44" width="40" height="40"><defs><linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF765E"/><stop offset="1" stop-color="#E94F35"/></linearGradient></defs><rect width="44" height="44" rx="15" fill="url(#brand)"/><path d="M10 23h19m-8-8 8 8-8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Who Send You<span class="logo-dot">.</span></span></a>`;
 
 export function layout({ title, user, body, app = false, flash = '' }) {
   const nav = app
@@ -19,10 +19,10 @@ export function layout({ title, user, body, app = false, flash = '' }) {
 ${flash ? `<div class="wrap"><div class="flash">${h(flash)}</div></div>` : ''}
 <main>${body}</main>
 <footer class="footer"><div class="wrap foot">
-<div>${logo}<p class="muted">A publisher-powered referral traffic exchange.<br>Transparent campaigns. Verified visits.</p></div>
+<div>${logo}<p class="muted">A place where websites help one another grow.</p></div>
 <div><h4>Product</h4><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/app/api">API</a></div>
 <div><h4>Company</h4><a href="/policy">Acceptable use</a><a href="/#faq">FAQ</a><a href="/policy">Policies and support</a></div>
-</div><div class="wrap fine">© ${new Date().getFullYear()} Who Send You | Campaign delivery, traffic validation and reporting for teams that value clear visibility.</div></footer>
+</div><div class="wrap fine">© ${new Date().getFullYear()} Who Send You | Helping advertisers and publishers find the right connection.</div></footer>
 </body></html>`;
 }
 
@@ -53,17 +53,17 @@ export function home(user) {
   return layout({ title: 'Referral traffic exchange for growing websites', user, body: `
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <p class="eyebrow">THE REFERRAL TRAFFIC EXCHANGE</p>
-    <h1>Turn publisher audiences<br>into <span class="hl">measurable visits.</span></h1>
-    <p class="lead">Who Send You connects website owners who need referral traffic with publishers who have real audiences. Create a campaign, choose your audience preferences and track verified visits from participating publisher placements.</p>
-    <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">Join the exchange</a><a class="btn ghost lg" href="/pricing">See pricing</a></div>
-    <p class="muted small">Publisher inventory is reviewed before campaigns are activated</p>
+    <p class="eyebrow">A PLACE FOR WEBSITES TO GROW TOGETHER</p>
+    <h1>Good websites<br>should <span class="hl">find each other.</span></h1>
+    <p class="lead">Who Send You brings website owners and publishers together. Businesses can introduce their websites to new audiences. Publishers can earn from the space they make available.</p>
+    <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">I want more visitors</a><a class="btn ghost lg" href="/pricing">See pricing</a></div>
+    <p class="muted small">Already have a website? <a href="/publishers">Become a publisher partner</a></p>
   </div>
   <div class="hero-card" aria-hidden="true">
-    <div class="hc-head"><span>launch-week.campaign</span><span class="dot live">Preview</span></div>
-    <div class="hc-num"><strong>6,482</strong><span>sample dashboard preview · illustrative data</span></div>
+    <div class="hc-head"><span>A website partnership</span><span class="dot live">How it works</span></div>
+    <div class="hc-num"><strong>New audiences</strong><span>Advertisers meet publishers</span></div>
     <svg viewBox="0 0 300 90" class="spark"><polyline fill="none" stroke="var(--accent)" stroke-width="3" points="0,70 25,62 50,66 75,48 100,52 125,40 150,44 175,30 200,34 225,22 250,26 275,14 300,18"/></svg>
-    <div class="hc-rows"><div><span>United States</span><b>41%</b></div><div><span>United Kingdom</span><b>18%</b></div><div><span>Canada</span><b>12%</b></div><div><span>Rejected (not charged)</span><b class="warn">7.9%</b></div></div>
+    <div class="hc-rows"><div><span>Advertisers</span><b>Share a website</b></div><div><span>Publishers</span><b>Share an audience</b></div><div><span>Who Send You</span><b>Brings them together</b></div></div>
     <p class="hc-note">Illustration</p>
   </div>
 </div></section>
@@ -76,30 +76,30 @@ export function home(user) {
 </div></section>
 
 <section id="how" class="section"><div class="wrap">
-  <p class="eyebrow center">How it works</p><h2 class="center">From publisher audience to website visit</h2>
+  <p class="eyebrow center">How it works</p><h2 class="center">Two sides. One simple idea.</h2>
   <div class="steps">
-    <div class="step"><span class="n">1</span><h3>Share your campaign brief</h3><p>Add your landing page, choose target locations and devices, and define the delivery range that fits your objective.</p></div>
-    <div class="step"><span class="n">2</span><h3>Review and campaign setup</h3><p>Your campaign enters review. We match it only when relevant, approved publisher inventory is available.</p></div>
-    <div class="step"><span class="n">3</span><h3>Monitor delivery</h3><p>Track referral visits, campaign status and credit usage from one simple dashboard.</p></div>
+    <div class="step"><span class="n">1</span><h3>For advertisers</h3><p>Share the page you want people to visit and tell us who you hope to reach.</p></div>
+    <div class="step"><span class="n">2</span><h3>For publishers</h3><p>Tell us about your website and audience. We review your application before your space is included.</p></div>
+    <div class="step"><span class="n">3</span><h3>Grow together</h3><p>Follow activity through clear reports. Advertisers see visits and publishers see placement activity.</p></div>
   </div>
 </div></section>
 
 <section class="section"><div class="wrap narrow center">
   <p class="eyebrow">Our business objective</p>
-  <h2>Make audience access simpler, fairer and more transparent.</h2>
-  <p class="lead center">Who Send You is building a two-sided marketplace where website owners can discover referral traffic opportunities and independent publishers can make their existing audiences available for relevant sponsored recommendations.</p>
-  <p class="muted">Our focus is real publisher partnerships, clear campaign terms, measurable referrals and honest reporting. We do not manufacture visits or sell search-ranking manipulation.</p>
+  <h2>The web works better when it works together.</h2>
+  <p class="lead center">Who Send You is building a website partnership marketplace. Our aim is to help businesses introduce their websites to new audiences, while helping publishers earn from relevant recommendations shown on their sites.</p>
+  <p class="muted">We are growing the publisher community step by step. Campaign availability depends on approved websites and available space. We do not promise instant or guaranteed visitor numbers.</p>
 </div></section>
 
 <section id="features" class="section alt"><div class="wrap">
-  <p class="eyebrow center">Features</p><h2 class="center">Everything you need to manage referral campaigns</h2>
+  <p class="eyebrow center">Features</p><h2 class="center">A better way for websites to support one another</h2>
   <div class="features">
-    <div class="feat"><h3>Flexible delivery ranges</h3><p>Set a daily delivery range that gives campaigns room to adapt while keeping activity within your agreed limits.</p></div>
-    <div class="feat"><h3>Traffic quality checks</h3><p>Each tracked visit is checked for location, device, repeat activity and automated requests. Invalid activity is excluded from billable delivery.</p></div>
-    <div class="feat"><h3>Analytics attribution</h3><p>Campaign links include UTM parameters so visits can be identified in GA4 and other analytics tools.</p></div>
-    <div class="feat"><h3>Transparent credit usage</h3><p>Your dashboard shows available credits and the amount used by each campaign. Unused credits remain available.</p></div>
-    <div class="feat"><h3>Campaign reporting</h3><p>Review delivered and excluded visits, location and device breakdowns, and daily activity. Export reports when needed.</p></div>
-    <div class="feat"><h3>API access</h3><p>Connect campaign data with your own workflows using the REST API on eligible plans.</p></div>
+    <div class="feat"><h3>Real websites</h3><p>We work with website owners and review each partner before their space is included.</p></div>
+    <div class="feat"><h3>Clear expectations</h3><p>You can see what is requested, what is available and what has actually happened.</p></div>
+    <div class="feat"><h3>Fair for both sides</h3><p>Advertisers get a clear way to reach people. Publishers get a way to make use of their website space.</p></div>
+    <div class="feat"><h3>Your website stays yours</h3><p>Publishers decide whether to apply and which placements they are comfortable offering.</p></div>
+    <div class="feat"><h3>Simple reporting</h3><p>Both sides can follow campaign and placement activity in one place.</p></div>
+    <div class="feat"><h3>A growing community</h3><p>Join independent websites building new connections across the web.</p></div>
   </div>
 </div></section>
 
@@ -114,9 +114,9 @@ export function home(user) {
 </div></section>
 
 <section class="section cta"><div class="wrap center">
-  <h2>Make every referral campaign accountable.</h2>
-  <p class="lead">Join a growing exchange built around real publisher audiences and transparent delivery.</p>
-  <a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">Get started</a>
+  <h2>Let more people discover great websites.</h2>
+  <p class="lead">Whether you have a website to promote or an audience to share, there is a place for you here.</p>
+  <a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">I am an advertiser</a>
 </div></section>` });
 }
 
@@ -435,8 +435,8 @@ export const notFound = (user) => layout({ title: 'Not found', user, body: '<sec
 
 export function publisherPage(user, { error = '', success = false } = {}) {
   return layout({ title: 'Become a traffic publisher', user, body: `<section class="section"><div class="wrap narrow">
-    <p class="eyebrow">Who Send You supply network</p><h1>Monetise your website traffic</h1>
-    <p class="lead">Apply to become a publisher partner. Approved websites may be considered for relevant paid campaign placements after traffic quality, audience and placement checks.</p>
+    <p class="eyebrow">Who Send You supply network</p><h1>Your audience is valuable. Make more of your website.</h1>
+    <p class="lead">Join Who Send You as a publisher. Tell us about your website, the people who visit and the space you could make available for useful website recommendations. We review every application before anything goes live.</p>
     ${success ? '<div class="flash">Your publisher application has been received. Our team will review your website.</div>' : ''}
     ${error ? `<p class="error">${h(error)}</p>` : ''}
     <form class="form card" method="post" action="/publishers/apply">
@@ -445,8 +445,8 @@ export function publisherPage(user, { error = '', success = false } = {}) {
       <label>Website URL<input name="website" type="url" placeholder="https://example.com" required></label>
       <label>Approximate monthly visitors<select name="monthly_visitors" required><option value="">Select a range</option><option>Under 10,000</option><option>10,000–50,000</option><option>50,000–100,000</option><option>100,000–500,000</option><option>500,000–1 million</option><option>1 million+</option></select></label>
       <label>How do you get your visitors?<select name="traffic_sources" required><option value="">Select primary source</option><option>Organic search</option><option>Social media</option><option>Direct / email</option><option>Paid advertising</option><option>Mixed sources</option></select></label>
-      <label>Placement details or notes<textarea name="notes" rows="4" maxlength="1000" placeholder="Describe your audience, countries, ad placement options and any other useful details."></textarea></label>
-      <button class="btn full">Submit publisher application</button>
+      <label>Tell us about your readers and your website<textarea name="notes" rows="4" maxlength="1000" placeholder="What is your website about? Where do your visitors come from? Where could a recommendation appear?"></textarea></label>
+      <button class="btn full">Send my website for review</button>
     </form>
   </div></section>` });
 }
