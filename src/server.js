@@ -42,6 +42,27 @@ app.get('/pricing', (req, res) => res.send(v.pricingPage(req.user)));
 app.get('/tools/utm', (req, res) => res.send(v.utmPage(req.user)));
 app.get('/policy', (req, res) => res.send(v.policyPage(req.user)));
 
+// ---------- Publisher supply network ----------
+app.get('/publishers', (req, res) => res.send(v.publisherPage(req.user)));
+app.post('/publishers/apply', (req, res) => {
+  const name = String(req.body.name || '').trim().slice(0, 100);
+  const email = String(req.body.email || '').trim().toLowerCase().slice(0, 200);
+  const rawWebsite = String(req.body.website || '').trim();
+  let website;
+  try { website = new URL(rawWebsite); } catch {}
+  const monthly = String(req.body.monthly_visitors || '').slice(0, 40);
+  const sources = String(req.body.traffic_sources || '').slice(0, 80);
+  const notes = String(req.body.notes || '').trim().slice(0, 1000);
+  const fail = (message) => res.status(400).send(v.publisherPage(req.user, { error: message }));
+  if (!name) return fail('Enter your name.');
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return fail('Enter a valid business email.');
+  if (!website || !['http:', 'https:'].includes(website.protocol)) return fail('Enter a valid website URL starting with https://.');
+  if (!monthly || !sources) return fail('Select your monthly visitor range and primary traffic source.');
+  db.prepare(`INSERT INTO publisher_applications (name, email, website, monthly_visitors, traffic_sources, notes, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)`).run(name, email, website.toString(), monthly, sources, notes, now());
+  res.send(v.publisherPage(req.user, { success: true }));
+});
+
 // ---------- Auth ----------
 const safeNext = (n) => (typeof n === 'string' && n.startsWith('/') && !n.startsWith('//') ? n : '/app');
 app.get('/signup', (req, res) => (req.user ? res.redirect('/app') : res.send(v.authPage({ mode: 'signup', next: req.query.plan ? '/app/billing' : '', google: googleEnabled() }))));
@@ -338,7 +359,7 @@ app.get('/admin', requireAdmin, (req, res) => {
     pending: db.prepare("SELECT c.*, u.email FROM campaigns c JOIN users u ON u.id = c.user_id WHERE c.status = 'pending' ORDER BY c.id").all()
       .map((c) => ({ ...c, pages: db.prepare('SELECT url, daily_visits FROM campaign_pages WHERE campaign_id = ? ORDER BY position, id').all(c.id) })),
     campaigns: db.prepare("SELECT c.*, u.email FROM campaigns c JOIN users u ON u.id = c.user_id WHERE c.status IN ('active','paused','out_of_credits') ORDER BY c.id DESC").all(),
-    users: db.prepare('SELECT * FROM users ORDER BY id DESC LIMIT 200').all(),
+    users: db.prepare('SELECT * FROM users ORDER BY id DESC LIMIT 200').all(),\n    publisherApplications: db.prepare('SELECT * FROM publisher_applications ORDER BY CASE status WHEN \'pending\' THEN 0 ELSE 1 END, id DESC LIMIT 100').all(),
     link: (slug) => trackingLink(req, slug),
   }));
 });
@@ -348,6 +369,14 @@ app.post('/admin/campaigns/:id/approve', requireAdmin, (req, res) => {
 });
 app.post('/admin/campaigns/:id/reject', requireAdmin, (req, res) => {
   db.prepare("UPDATE campaigns SET status = 'rejected', review_note = ? WHERE id = ?").run(String(req.body.note || '').slice(0, 300), Number(req.params.id));
+  res.redirect('/admin');
+});
+app.post('/admin/publishers/:id/approve', requireAdmin, (req, res) => {
+  db.prepare("UPDATE publisher_applications SET status = 'approved', reviewed_at = ? WHERE id = ? AND status = 'pending'").run(now(), Number(req.params.id));
+  res.redirect('/admin');
+});
+app.post('/admin/publishers/:id/reject', requireAdmin, (req, res) => {
+  db.prepare("UPDATE publisher_applications SET status = 'rejected', reviewed_at = ? WHERE id = ? AND status = 'pending'").run(now(), Number(req.params.id));
   res.redirect('/admin');
 });
 app.post('/admin/users/:id/credits', requireAdmin, (req, res) => {
