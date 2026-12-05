@@ -1,7 +1,7 @@
 // Delivery: every campaign gets a tracking link (/go/<slug>). That link is what you
 // place as the destination URL in your ad-network campaigns. Each click that reaches
 // it is checked, counted, charged, and forwarded to the customer's page with UTM tags.
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { db, now, today, tx } from './db.js';
 import { GEOS } from './plans.js';
 
@@ -93,6 +93,18 @@ export function handleClick(req, res) {
   const device = deviceOf(ua);
   const day = today();
 
+  const publisherId = Number(req.query.pub || 0);
+  const publisherSig = String(req.query.sig || '');
+  let verifiedPublisherId = null;
+  if (Number.isSafeInteger(publisherId) && publisherId > 0 && publisherSig) {
+    const publisher = db.prepare("SELECT id, publisher_key FROM publisher_applications WHERE id = ? AND status = 'approved'").get(publisherId);
+    if (publisher?.publisher_key) {
+      const expected = createHmac('sha256', publisher.publisher_key).update(`publisher:${publisher.id}`).digest('hex');
+      const a = Buffer.from(expected); const b = Buffer.from(publisherSig);
+      if (a.length === b.length && timingSafeEqual(a, b)) verifiedPublisherId = publisher.id;
+    }
+  }
+
   const dest = tx(() => {
     let reason = invalidReason(req, c, ipHash, ctry, device);
     let credits = 0;
@@ -110,8 +122,8 @@ export function handleClick(req, res) {
         db.prepare('UPDATE users SET credits = credits - ? WHERE id = ?').run(credits, c.user_id);
       }
     }
-    db.prepare('INSERT INTO visits (campaign_id, page_id, day, ts, ip_hash, country, device, valid, reason, credits) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .run(c.id, page?.id ?? null, day, now(), ipHash, ctry, device, reason ? 0 : 1, reason, credits);
+    db.prepare('INSERT INTO visits (campaign_id, page_id, day, ts, ip_hash, country, device, valid, reason, credits, publisher_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(c.id, page?.id ?? null, day, now(), ipHash, ctry, device, reason ? 0 : 1, reason, credits, verifiedPublisherId);
     return withUtm(page?.url || c.url, c.slug);
   });
   res.set('Cache-Control', 'no-store').set('Referrer-Policy', 'no-referrer-when-downgrade');
