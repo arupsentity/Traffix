@@ -10,7 +10,7 @@ export function layout({ title, user, body, app = false, flash = '' }) {
     ? `<nav class="nav-links"><a href="/app">Campaigns</a><a href="/app/billing">Billing</a><a href="/app/api">API</a>${user?.is_admin ? '<a href="/admin">Admin</a>' : ''}</nav>
        <div class="nav-cta"><span class="credits-pill" title="Credits never expire">${fmt(user.credits)} credits</span>
        <form method="post" action="/logout"><button class="btn ghost sm">Log out</button></form></div>`
-    : `<nav class="nav-links"><a href="/#how">How it works</a><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/#faq">FAQ</a></nav>
+    : `<nav class="nav-links"><a href="/#how">How it works</a><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/#faq">FAQ</a><a href="/publishers">Publishers</a></nav>
        <div class="nav-cta">${user ? '<a class="btn sm" href="/app">Dashboard</a>' : '<a class="link" href="/login">Log in</a><a class="btn sm" href="/signup">Start free</a>'}</div>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${h(title)} · Who Send You</title><meta name="description" content="Who Send You helps teams plan, launch and monitor paid traffic campaigns with clear targeting, click validation and campaign reporting.">
@@ -347,7 +347,7 @@ curl -H "Authorization: Bearer YOUR_KEY" ${h(base)}/api/v1/campaigns</pre>
   </div></section>` });
 }
 
-export function adminPage(user, { pending, campaigns, users, link }) {
+export function adminPage(user, { pending, campaigns, users, link, publisherApplications = [] }) {
   return layout({ title: 'Admin', user, app: true, body: `<section class="section tight"><div class="wrap">
     <h1>Admin</h1>
     <h2>Landing page review <span class="muted">(${pending.length})</span></h2>
@@ -363,6 +363,15 @@ export function adminPage(user, { pending, campaigns, users, link }) {
     <table class="table compact"><thead><tr><th>Campaign</th><th>Owner</th><th>Geo / device</th><th>Range</th><th>Tracking link</th></tr></thead><tbody>
     ${campaigns.map((c) => `<tr><td>${h(c.name)} ${statusChip(c.status)}</td><td>${h(c.email)}</td><td>${h(c.geo)} · ${h(c.device)}${c.countries ? ' · ' + h(c.countries) : ''}</td><td>${fmt(c.daily_min)}–${fmt(c.daily_max)}</td><td><code>${h(link(c.slug))}</code></td></tr>`).join('') || '<tr><td class="muted">None</td></tr>'}
     </tbody></table>
+    <h2>Publisher network applications <span class="muted">(${publisherApplications.length})</span></h2>
+    <p class="muted small">Review prospective publisher websites before adding them to the traffic supply network. Approval records interest only; a site must still pass placement, traffic-quality and integration checks before it can receive campaigns.</p>
+    ${publisherApplications.length ? publisherApplications.map((p) => `<div class="card review">
+      <div><b>${h(p.name)}</b> <span class="chip">${h(p.status)}</span><div>${h(p.email)} · <a href="${h(p.website)}" target="_blank" rel="noopener noreferrer">${h(p.website)}</a></div>
+      <div class="muted small">Monthly visitors: ${h(p.monthly_visitors || 'Not provided')} · Sources: ${h(p.traffic_sources || 'Not provided')}</div>
+      ${p.notes ? `<p class="small">${h(p.notes)}</p>` : ''}</div>
+      ${p.status === 'pending' ? `<div class="row"><form method="post" action="/admin/publishers/${p.id}/approve"><button class="btn sm">Approve application</button></form>
+      <form method="post" action="/admin/publishers/${p.id}/reject"><button class="btn danger sm">Reject</button></form></div>` : ''}
+    </div>`).join('') : '<p class="muted">No publisher applications yet.</p>'}
     <h2>Users</h2>
     <table class="table compact"><thead><tr><th>User</th><th>Plan</th><th>Credits</th><th>Adjust</th></tr></thead><tbody>
     ${users.map((u) => `<tr><td>${h(u.name)}<div class="muted small">${h(u.email)}</div></td><td>${h(plan(u.plan).name)}</td><td>${fmt(u.credits)}</td>
@@ -404,3 +413,22 @@ export function policyPage(user) {
 }
 
 export const notFound = (user) => layout({ title: 'Not found', user, body: '<section class="section"><div class="wrap center"><h1>Page not found</h1><p><a class="btn" href="/">Go home</a></p></div></section>' });
+
+
+export function publisherPage(user, { error = '', success = false } = {}) {
+  return layout({ title: 'Become a traffic publisher', user, body: `<section class="section"><div class="wrap narrow">
+    <p class="eyebrow">Who Send You supply network</p><h1>Monetise your website traffic</h1>
+    <p class="lead">Apply to become a publisher partner. Approved websites may be considered for relevant paid campaign placements after traffic quality, audience and placement checks.</p>
+    ${success ? '<div class="flash">Your publisher application has been received. Our team will review your website.</div>' : ''}
+    ${error ? `<p class="error">${h(error)}</p>` : ''}
+    <form class="form card" method="post" action="/publishers/apply">
+      <label>Your name<input name="name" required maxlength="100"></label>
+      <label>Business email<input name="email" type="email" required maxlength="200"></label>
+      <label>Website URL<input name="website" type="url" placeholder="https://example.com" required></label>
+      <label>Approximate monthly visitors<select name="monthly_visitors" required><option value="">Select a range</option><option>Under 10,000</option><option>10,000–50,000</option><option>50,000–100,000</option><option>100,000–500,000</option><option>500,000–1 million</option><option>1 million+</option></select></label>
+      <label>How do you get your visitors?<select name="traffic_sources" required><option value="">Select primary source</option><option>Organic search</option><option>Social media</option><option>Direct / email</option><option>Paid advertising</option><option>Mixed sources</option></select></label>
+      <label>Placement details or notes<textarea name="notes" rows="4" maxlength="1000" placeholder="Describe your audience, countries, ad placement options and any other useful details."></textarea></label>
+      <button class="btn full">Submit publisher application</button>
+    </form>
+  </div></section>` });
+}
