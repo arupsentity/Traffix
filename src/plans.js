@@ -2,25 +2,25 @@
 export const PLANS = {
   free: {
     id: 'free', name: 'Launch', price: 0, credits: 2500, oneTime: true,
-    tagline: 'Try a real campaign on us',
+    tagline: 'Explore the publisher exchange',
     maxCampaigns: 1, maxDaily: 500, geos: ['worldwide', 'tier3'], api: false, export: false,
     features: ['2,500 credits, once', '1 campaign', 'Up to 500 visits/day', 'Worldwide & emerging markets', 'Live delivery report'],
   },
   starter: {
-    id: 'starter', name: 'Starter', price: 15, credits: 120000,
-    tagline: 'For new sites and blogs',
+    id: 'starter', name: 'Starter', price: 499, credits: 120000,
+    tagline: 'For growing websites',
     maxCampaigns: 5, maxDaily: 5000, geos: ['worldwide', 'tier3', 'tier2'], api: false, export: true,
     features: ['120,000 credits / month', '5 campaigns', 'Up to 5,000 visits/day', 'Country & device targeting', 'CSV export'],
   },
   growth: {
-    id: 'growth', name: 'Growth', price: 69, credits: 650000, popular: true,
-    tagline: 'For established websites',
+    id: 'growth', name: 'Growth', price: 1499, credits: 650000, popular: true,
+    tagline: 'For teams scaling acquisition',
     maxCampaigns: 25, maxDaily: 25000, geos: ['worldwide', 'tier3', 'tier2', 'tier1'], api: true, export: true,
     features: ['650,000 credits / month', '25 campaigns', 'Up to 25,000 visits/day', 'All geos incl. US, UK, EU', 'REST API access', 'Priority landing page review'],
   },
   agency: {
-    id: 'agency', name: 'Agency', price: 449, credits: 6000000,
-    tagline: 'For teams running many sites',
+    id: 'agency', name: 'Agency', price: 4999, credits: 6000000,
+    tagline: 'For agencies and multi-site teams',
     maxCampaigns: Infinity, maxDaily: 100000, geos: ['worldwide', 'tier3', 'tier2', 'tier1'], api: true, export: true,
     features: ['6,000,000 credits / month', 'Unlimited campaigns', 'Up to 100,000 visits/day', 'All geos', 'REST API access', 'Dedicated account manager'],
   },
