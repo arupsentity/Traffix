@@ -8,6 +8,7 @@ import { sendMail, mailEnabled } from './mail.js';
 import { createCheckout, grantPlan, handleWebhook, stripeEnabled, devBillingAllowed } from './billing.js';
 import { handleClick, newSlug, dailyTarget, costPerVisit, campaignStats, breakdown, pagesWithToday } from './delivery.js';
 import * as v from './views.js';
+import { adsterraConfigured, adsterraAccountCheck } from './providers/adsterra.js';
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -383,8 +384,19 @@ app.get('/admin', requireAdmin, (req, res) => {
     users: db.prepare('SELECT * FROM users ORDER BY id DESC LIMIT 200').all(),
     publisherApplications: db.prepare('SELECT * FROM publisher_applications ORDER BY CASE status WHEN \'pending\' THEN 0 ELSE 1 END, id DESC LIMIT 100').all(),
     publisherScript: `${baseUrl(req)}/publisher.js`,
+    adsterraConfigured: adsterraConfigured(),
+    providerStatus: String(req.query.provider || ''),
     link: (slug) => trackingLink(req, slug),
   }));
+});
+app.post('/admin/providers/adsterra/check', requireAdmin, async (req, res) => {
+  if (!adsterraConfigured()) return res.redirect('/admin?provider=missing_key');
+  try {
+    await adsterraAccountCheck();
+    return res.redirect('/admin?provider=connected');
+  } catch (error) {
+    return res.redirect('/admin?provider=error');
+  }
 });
 app.post('/admin/campaigns/:id/approve', requireAdmin, (req, res) => {
   db.prepare("UPDATE campaigns SET status = 'active', review_note = '' WHERE id = ? AND status = 'pending'").run(Number(req.params.id));
