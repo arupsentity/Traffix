@@ -60,6 +60,7 @@ export function home(user) {
     <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">I want more visitors</a><a class="btn ghost lg" href="/publishers">I have a website</a></div>
     <p class="muted small">Already have a website? <a href="/publishers">Become a publisher partner</a></p>
   </div>
+  <!-- Restored homepage artwork: central brand mark with advertiser and publisher cards. -->
   <div class="hero-art" aria-hidden="true">
     <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
     <span class="sparkle sp-one">✳</span><span class="sparkle sp-two">✦</span><span class="sparkle sp-three">✧</span>
