@@ -7,8 +7,8 @@ const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.en
 
 function parseSender(value) {
   const match = String(value).match(/^\s*(.*?)\s*<([^<>\s]+@[^<>\s]+)>\s*$/);
-  if (match) return { name: match[1].replace(/^["']|["']$/g, '') || 'Traffix', email: match[2] };
-  if (/^[^\s<>]+@[^\s<>]+$/.test(String(value).trim())) return { name: 'Traffix', email: String(value).trim() };
+  if (match) return { name: match[1].replace(/^["']|["']$/g, '') || 'Who Sent You?', email: match[2] };
+  if (/^[^\s<>]+@[^\s<>]+$/.test(String(value).trim())) return { name: 'Who Sent You?', email: String(value).trim() };
   return null;
 }
 
