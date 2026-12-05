@@ -347,7 +347,7 @@ curl -H "Authorization: Bearer YOUR_KEY" ${h(base)}/api/v1/campaigns</pre>
   </div></section>` });
 }
 
-export function adminPage(user, { pending, campaigns, users, link, publisherApplications = [] }) {
+export function adminPage(user, { pending, campaigns, users, link, publisherApplications = [], publisherScript = '' }) {
   return layout({ title: 'Admin', user, app: true, body: `<section class="section tight"><div class="wrap">
     <h1>Admin</h1>
     <h2>Landing page review <span class="muted">(${pending.length})</span></h2>
@@ -368,7 +368,7 @@ export function adminPage(user, { pending, campaigns, users, link, publisherAppl
     ${publisherApplications.length ? publisherApplications.map((p) => `<div class="card review">
       <div><b>${h(p.name)}</b> <span class="chip">${h(p.status)}</span><div>${h(p.email)} · <a href="${h(p.website)}" target="_blank" rel="noopener noreferrer">${h(p.website)}</a></div>
       <div class="muted small">Monthly visitors: ${h(p.monthly_visitors || 'Not provided')} · Sources: ${h(p.traffic_sources || 'Not provided')}</div>
-      ${p.notes ? `<p class="small">${h(p.notes)}</p>` : ''}</div>
+      ${p.notes ? `<p class="small">${h(p.notes)}</p>` : ''}${p.status === 'approved' && p.publisher_key ? `<p class="small">Publisher placement code (share with the approved publisher):</p><code class="codeblock">&lt;script async src=&quot;${h(publisherScript)}&quot; data-key=&quot;${h(p.publisher_key)}&quot;&gt;&lt;/script&gt;</code>` : ''}</div>
       ${p.status === 'pending' ? `<div class="row"><form method="post" action="/admin/publishers/${p.id}/approve"><button class="btn sm">Approve application</button></form>
       <form method="post" action="/admin/publishers/${p.id}/reject"><button class="btn danger sm">Reject</button></form></div>` : ''}
     </div>`).join('') : '<p class="muted">No publisher applications yet.</p>'}
