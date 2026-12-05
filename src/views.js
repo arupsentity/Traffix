@@ -21,8 +21,8 @@ ${flash ? `<div class="wrap"><div class="flash">${h(flash)}</div></div>` : ''}
 <footer class="footer"><div class="wrap foot">
 <div>${logo}<p class="muted">Targeted visitors from paid ad placements.<br>Every click checked, counted and tagged.</p></div>
 <div><h4>Product</h4><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/app/api">API</a></div>
-<div><h4>Company</h4><a href="/policy">Acceptable use</a><a href="/#faq">FAQ</a><a href="mailto:support@whosentyou.example">Support</a></div>
-</div><div class="wrap fine">© ${new Date().getFullYear()} Who Sent You?. Campaign delivery, traffic validation and reporting for teams that want clear visibility.</div></footer>
+<div><h4>Company</h4><a href="/policy">Acceptable use</a><a href="/#faq">FAQ</a><a href="/policy">Policies and support</a></div>
+</div><div class="wrap fine">© ${new Date().getFullYear()} Who Sent You? | Campaign delivery, traffic validation and reporting for teams that value clear visibility.</div></footer>
 </body></html>`;
 }
 
@@ -50,7 +50,7 @@ const geoTable = `<table class="table compact"><thead><tr><th>Targeting</th><th>
 ${Object.values(GEOS).map((g) => `<tr><td>${h(g.label)}</td><td>${g.cost}</td></tr>`).join('')}</tbody></table>`;
 
 export function home(user) {
-  return layout({ title: 'Targeted website visitors', user, body: `
+  return layout({ title: 'Campaign management and traffic delivery', user, body: `
 <section class="hero"><div class="wrap hero-grid">
   <div>
     <p class="eyebrow">Paid-ad traffic, fully accounted for</p>
@@ -107,8 +107,8 @@ export function home(user) {
 </div></section>
 
 <section class="section cta"><div class="wrap center">
-  <h2>Put your page in front of people today.</h2>
-  <p class="lead">2,500 credits free. No card.</p>
+  <h2>Make your next campaign measurable.</h2>
+  <p class="lead">Start with 2,500 complimentary credits and explore the campaign workflow.</p>
   <a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">Create your first campaign</a>
 </div></section>` });
 }
@@ -166,7 +166,7 @@ export function checkInboxPage({ email, mailOn }) {
   return layout({ title: 'Check your inbox', body: `<section class="section"><div class="auth card">
     <h1>Check your inbox</h1>
     <p>We sent a confirmation link to <b>${h(email)}</b>. Click it to create your account. The link expires in 24 hours.</p>
-    <p class="muted small">Nothing there? Check spam or promotions, or <a href="/signup">sign up again</a> after a minute to get a new link.</p>
+    <p class="muted small">If the email has not arrived, check your promotions or junk folder. You can <a href="/signup">request a new confirmation email</a> after a minute.</p>
     ${mailOn ? '' : '<div class="note">Email sending is not set up on this server (no SMTP_HOST in .env), so the link was printed in the server terminal instead of being emailed.</div>'}
   </div></section>` });
 }
