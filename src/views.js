@@ -18,6 +18,7 @@ export function layout({ title, user, body, app = false, flash = '' }) {
 <body class="${app ? 'is-app' : ''}"><header class="topbar"><div class="wrap bar">${logo}${nav}</div></header>
 ${flash ? `<div class="wrap"><div class="flash">${h(flash)}</div></div>` : ''}
 <main>${body}</main>
+<script>(()=>{const ns=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){ns.forEach(n=>n.classList.add('shown'));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.12});ns.forEach(n=>io.observe(n))})();</script>
 <footer class="footer"><div class="wrap foot">
 <div>${logo}<p class="muted">A place where websites help one another grow.</p></div>
 <div><h4>Product</h4><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/app/api">API</a></div>
