@@ -154,3 +154,5 @@ CREATE TABLE IF NOT EXISTS publisher_applications (
 );
 CREATE INDEX IF NOT EXISTS publisher_applications_status ON publisher_applications(status, created_at);
 `);
+
+addColumn('publisher_applications', 'publisher_key', 'TEXT');
