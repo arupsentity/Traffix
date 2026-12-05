@@ -136,3 +136,21 @@ export function adjustCredits(userId, delta, reason) {
   db.prepare('UPDATE users SET credits = credits + ? WHERE id = ?').run(delta, userId);
   db.prepare('INSERT INTO ledger (user_id, delta, reason, ts) VALUES (?, ?, ?, ?)').run(userId, delta, reason, now());
 }
+
+
+// Publisher supply network onboarding. Applications are reviewed before any site can serve campaigns.
+db.exec(`
+CREATE TABLE IF NOT EXISTS publisher_applications (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  website TEXT NOT NULL,
+  monthly_visitors TEXT NOT NULL DEFAULT '',
+  traffic_sources TEXT NOT NULL DEFAULT '',
+  notes TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'pending',
+  created_at INTEGER NOT NULL,
+  reviewed_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS publisher_applications_status ON publisher_applications(status, created_at);
+`);
