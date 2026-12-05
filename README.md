@@ -21,9 +21,7 @@ The first account you create is the admin.
 
 ## Sign-in
 
-- **Email sign-up is verified.** A sign-up only creates the account after the person clicks the link emailed to them
-  (valid 24 hours, single use). Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` in `.env`
-  (Gmail/Google Workspace: `smtp.gmail.com`, port 587, an App Password). Without SMTP the link is printed in the server terminal.
+- **Email sign-up is verified.** A sign-up only creates the account after the person clicks the link emailed to them (valid 24 hours, single use). Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` in your hosting provider's environment settings. Google Workspace/Gmail uses `smtp.gmail.com`, port `587`, and an App Password. Brevo SMTP credentials also work. In production, missing SMTP settings cause signup to show a delivery error; verification links are never printed to server logs. The terminal fallback is available only during local development.
 - **Google sign-in.** Create an OAuth client ID (Web application) in Google Cloud Console, add
   `<BASE_URL>/auth/google/callback` as an authorized redirect URI, and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
   The "Continue with Google" button appears once both are set. A Google account with the same email as an existing account signs into it.
