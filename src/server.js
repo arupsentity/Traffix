@@ -61,9 +61,9 @@ app.post('/signup', async (req, res) => {
   try {
     await sendMail({
       to: email,
-      subject: 'Confirm your email to create your Traffix account',
-      text: `Hi ${name},\n\nClick this link to confirm your email and create your Traffix account:\n${link}\n\nThe link works once and expires in 24 hours. If you didn't sign up, ignore this email.`,
-      html: `<p>Hi ${v.h(name)},</p><p>Click the button to confirm your email and create your Traffix account.</p>
+      subject: 'Confirm your email to create your Who Sent You? account',
+      text: `Hi ${name},\n\nClick this link to confirm your email and create your Who Sent You? account:\n${link}\n\nThe link works once and expires in 24 hours. If you didn't sign up, ignore this email.`,
+      html: `<p>Hi ${v.h(name)},</p><p>Click the button to confirm your email and create your Who Sent You? account.</p>
         <p><a href="${v.h(link)}" style="display:inline-block;background:#111;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none">Confirm my email</a></p>
         <p style="color:#666;font-size:13px">Or paste this link into your browser:<br>${v.h(link)}</p>
         <p style="color:#666;font-size:13px">The link works once and expires in 24 hours. If you didn't sign up, ignore this email.</p>`,
@@ -305,7 +305,7 @@ app.get('/app/campaigns/:id/export.csv', requireUser, (req, res) => {
   const c = ownCampaign(req);
   if (!c || !plan(req.user.plan).export) return res.status(403).send('CSV export is included from the Starter plan.');
   const rows = db.prepare('SELECT ts, country, device, valid, reason, credits FROM visits WHERE campaign_id = ? ORDER BY ts').all(c.id);
-  res.set('Content-Type', 'text/csv').set('Content-Disposition', `attachment; filename="traffix-${c.slug}.csv"`);
+  res.set('Content-Type', 'text/csv').set('Content-Disposition', `attachment; filename="whosentyou-${c.slug}.csv"`);
   res.send(['time,country,device,valid,reason,credits', ...rows.map((r) => [new Date(r.ts).toISOString(), r.country, r.device, r.valid, r.reason, r.credits].join(','))].join('\n'));
 });
 
@@ -395,5 +395,5 @@ export default app;
 
 // Keep the existing local development/start command working.
 if (!process.env.VERCEL) {
-  app.listen(PORT, () => console.log(`Traffix running on http://localhost:${PORT}`));
+  app.listen(PORT, () => console.log(`Who Sent You? running on http://localhost:${PORT}`));
 }
