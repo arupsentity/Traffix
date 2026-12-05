@@ -67,6 +67,7 @@ export function home(user) {
     <div class="hc-rows"><div><span>Advertisers</span><b>Share a website</b></div><div><span>Publishers</span><b>Share an audience</b></div><div><span>Who Send You</span><b>Brings them together</b></div></div>
     <p class="hc-note">Platform preview</p>
   </div>
+  </div>
 </div></section>
 
 <section class="strip"><div class="wrap strip-row">
