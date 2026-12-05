@@ -55,7 +55,7 @@ app.post('/publishers/apply', (req, res) => {
   const notes = String(req.body.notes || '').trim().slice(0, 1000);
   const fail = (message) => res.status(400).send(v.publisherPage(req.user, { error: message }));
   if (!name) return fail('Enter your name.');
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return fail('Enter a valid business email.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Enter a valid business email.');
   if (!website || !['http:', 'https:'].includes(website.protocol)) return fail('Enter a valid website URL starting with https://.');
   if (!monthly || !sources) return fail('Select your monthly visitor range and primary traffic source.');
   db.prepare(`INSERT INTO publisher_applications (name, email, website, monthly_visitors, traffic_sources, notes, created_at)
@@ -359,7 +359,8 @@ app.get('/admin', requireAdmin, (req, res) => {
     pending: db.prepare("SELECT c.*, u.email FROM campaigns c JOIN users u ON u.id = c.user_id WHERE c.status = 'pending' ORDER BY c.id").all()
       .map((c) => ({ ...c, pages: db.prepare('SELECT url, daily_visits FROM campaign_pages WHERE campaign_id = ? ORDER BY position, id').all(c.id) })),
     campaigns: db.prepare("SELECT c.*, u.email FROM campaigns c JOIN users u ON u.id = c.user_id WHERE c.status IN ('active','paused','out_of_credits') ORDER BY c.id DESC").all(),
-    users: db.prepare('SELECT * FROM users ORDER BY id DESC LIMIT 200').all(),\n    publisherApplications: db.prepare('SELECT * FROM publisher_applications ORDER BY CASE status WHEN \'pending\' THEN 0 ELSE 1 END, id DESC LIMIT 100').all(),
+    users: db.prepare('SELECT * FROM users ORDER BY id DESC LIMIT 200').all(),
+    publisherApplications: db.prepare('SELECT * FROM publisher_applications ORDER BY CASE status WHEN \'pending\' THEN 0 ELSE 1 END, id DESC LIMIT 100').all(),
     link: (slug) => trackingLink(req, slug),
   }));
 });
