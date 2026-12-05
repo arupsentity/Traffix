@@ -1,0 +1,75 @@
+# Traffix
+
+A paid ad-traffic platform: customers buy credits, create campaigns, and receive
+visitors who click ads you run on publisher networks. Every click passes through a
+Traffix tracking link, where it is checked, counted, charged and forwarded with UTM tags.
+
+There is no visit generator. Traffix measures and bills real clicks. The visitors come
+from ad campaigns you (the operator) run on ad networks.
+
+## Run it
+
+Needs Node.js 24 or newer (uses the built-in `node:sqlite`).
+
+```
+npm install
+cp .env.example .env   # optional
+npm start              # http://localhost:3000
+```
+
+The first account you create is the admin.
+
+## Sign-in
+
+- **Email sign-up is verified.** A sign-up only creates the account after the person clicks the link emailed to them
+  (valid 24 hours, single use). Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` in `.env`
+  (Gmail/Google Workspace: `smtp.gmail.com`, port 587, an App Password). Without SMTP the link is printed in the server terminal.
+- **Google sign-in.** Create an OAuth client ID (Web application) in Google Cloud Console, add
+  `<BASE_URL>/auth/google/callback` as an authorized redirect URI, and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+  The "Continue with Google" button appears once both are set. A Google account with the same email as an existing account signs into it.
+
+## Landing pages
+
+A campaign has a website URL and up to 20 landing pages on that website, each with an optional number of visits per day.
+Visitors to the tracking link are split across pages in proportion to those numbers and a page stops at its own number;
+pages left blank share the rest. With no landing pages, everyone goes to the website URL.
+Adding a new landing page to an approved campaign sends it back to review (not for admins).
+
+## How delivery works
+
+1. A customer creates a campaign: landing page, geo group, device, daily range (e.g. 3,000–10,000).
+2. An admin reviews the landing page at `/admin` (or with **Approve and start** on the campaign page) and approves it. Campaigns created by an admin go live at once.
+3. The admin creates a matching campaign on an ad network (native, display or pop-under:
+   e.g. PropellerAds, Adsterra, RichAds, Taboola) with the Traffix **tracking link** as the destination URL,
+   the same country/device targeting, and a daily budget that covers the range.
+4. Each click hits `/go/<slug>`. Traffix rejects automated agents, prefetches, wrong
+   country/device and repeat clicks within 24 hours (logged, never charged), enforces
+   today's target, deducts credits, and redirects to the page with `utm_source=traffix&utm_medium=paid`.
+5. When a customer runs out of credits the campaign switches to *Out of credits*; pause the
+   ad-network campaign too. Clicks that arrive while a campaign isn't running are forwarded
+   but not counted.
+
+Country checks use the `CF-IPCountry` header (Cloudflare) or `X-Vercel-IP-Country`. Run behind
+one of those, or the ad network's own geo-targeting is the only country filter.
+
+Ad-network APIs differ and need your own accounts, so step 3 is manual. To automate it, call the
+network's API when a campaign is approved, paused or runs out of credits (see `server.js` admin routes).
+
+## Billing
+
+- No `STRIPE_SECRET_KEY` (development): choosing a plan adds its credits at once, marked as a test payment.
+- With Stripe: plans use Stripe Checkout subscriptions. Point a webhook at `/stripe/webhook` for
+  `checkout.session.completed`, `invoice.paid` and `customer.subscription.deleted`, and set `STRIPE_WEBHOOK_SECRET`.
+  Each paid invoice adds that month's credits. Credits never expire.
+
+## Plans
+
+| Plan | Price | Credits | Campaigns | Max visits/day | Geos | API |
+|---|---|---|---|---|---|---|
+| Launch | $0 | 2,500 once | 1 | 500 | Worldwide, emerging | – |
+| Starter | $15/mo | 120,000/mo | 5 | 5,000 | + growth markets | – |
+| Growth | $69/mo | 650,000/mo | 25 | 25,000 | All, incl. premium | ✓ |
+| Agency | $449/mo | 6,000,000/mo | Unlimited | 100,000 | All | ✓ |
+
+Credits per visit: worldwide 2, emerging 3, growth 6, premium 10. Edit `src/plans.js` to change any of this,
+and check your ad-network costs first so each plan stays profitable.
