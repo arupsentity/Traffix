@@ -3,7 +3,7 @@ import { PLANS, PLAN_ORDER, GEOS, plan, fmt } from './plans.js';
 export const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const date = (t) => new Date(t).toISOString().slice(0, 10);
 
-const logo = `<a class="logo" href="/" aria-label="Who Send You home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="10" fill="var(--ink)"/><circle cx="20.5" cy="6.5" r="3" fill="var(--accent)"/><path d="M17.5 11.5l-4 5.5 4.5 2.5 3.5-4 3.5 2.5 2 5M15 17l-5 1.5-3 4M17.5 20l-2 5-5 3M18 12l5 1 3 4" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Who Send You</span></a>`;
+const logo = `<a class="logo" href="/" aria-label="Who Send You home"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><defs><linearGradient id="wsyg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><rect width="40" height="40" rx="13" fill="url(#wsyg)"/><path d="M10 20h17m-7-7 7 7-7 7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="2" fill="#C4B5FD"/><circle cx="29" cy="30" r="2" fill="#A5B4FC"/></svg><span>who send you<span class="logo-dot">.</span></span></a>`;
 
 export function layout({ title, user, body, app = false, flash = '' }) {
   const nav = app
@@ -14,12 +14,12 @@ export function layout({ title, user, body, app = false, flash = '' }) {
        <div class="nav-cta">${user ? '<a class="btn sm" href="/app">Dashboard</a>' : '<a class="link" href="/login">Log in</a><a class="btn sm" href="/signup">Start free</a>'}</div>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${h(title)} · Who Send You</title><meta name="description" content="Who Send You helps teams plan, launch and monitor paid traffic campaigns with clear targeting, click validation and campaign reporting.">
-<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.svg"></head>
+<meta name="theme-color" content="#0B1020"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800;900&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.svg"></head>
 <body class="${app ? 'is-app' : ''}"><header class="topbar"><div class="wrap bar">${logo}${nav}</div></header>
 ${flash ? `<div class="wrap"><div class="flash">${h(flash)}</div></div>` : ''}
 <main>${body}</main>
 <footer class="footer"><div class="wrap foot">
-<div>${logo}<p class="muted">Targeted visitors from paid ad placements.<br>Every click checked, counted and tagged.</p></div>
+<div>${logo}<p class="muted">A publisher-powered referral traffic exchange.<br>Transparent campaigns. Verified visits.</p></div>
 <div><h4>Product</h4><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/app/api">API</a></div>
 <div><h4>Company</h4><a href="/policy">Acceptable use</a><a href="/#faq">FAQ</a><a href="/policy">Policies and support</a></div>
 </div><div class="wrap fine">© ${new Date().getFullYear()} Who Send You | Campaign delivery, traffic validation and reporting for teams that value clear visibility.</div></footer>
@@ -39,7 +39,7 @@ export function pricingCards(user) {
     return `<article class="plan ${p.popular ? 'popular' : ''}">
       ${p.popular ? '<span class="badge">Most popular</span>' : ''}
       <h3>${h(p.name)}</h3><p class="muted">${h(p.tagline)}</p>
-      <p class="price"><strong>$${p.price}</strong><span>${p.price ? '/month' : ' forever'}</span></p>
+      <p class="price"><strong>₹${fmt(p.price)}</strong><span>${p.price ? '/month' : ' forever'}</span></p>
       <p class="visits">≈ ${fmt(Math.round(p.credits / 10))}–${fmt(Math.round(p.credits / 2))} visits${p.oneTime ? '' : ' / month'}</p>
       ${cta}<ul class="ticks">${p.features.map((f) => `<li>${h(f)}</li>`).join('')}</ul></article>`;
   }).join('')}</div>
@@ -50,18 +50,18 @@ const geoTable = `<table class="table compact"><thead><tr><th>Targeting</th><th>
 ${Object.values(GEOS).map((g) => `<tr><td>${h(g.label)}</td><td>${g.cost}</td></tr>`).join('')}</tbody></table>`;
 
 export function home(user) {
-  return layout({ title: 'Campaign management and traffic delivery', user, body: `
+  return layout({ title: 'Referral traffic exchange for growing websites', user, body: `
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <p class="eyebrow">Paid-ad traffic, fully accounted for</p>
-    <h1>Real visitors.<br><span class="hl">Every click</span> on the record.</h1>
-    <p class="lead">Who Send You distributes sponsored placements through approved publisher websites and connected paid-media sources. You set the countries, devices and daily volume, and pay credits only for qualifying visits that reach your page.</p>
-    <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">Start with 2,500 free credits</a><a class="btn ghost lg" href="/pricing">See pricing</a></div>
-    <p class="muted small">No card needed · Credits never expire · Cancel any time</p>
+    <p class="eyebrow">THE REFERRAL TRAFFIC EXCHANGE</p>
+    <h1>Turn publisher audiences<br>into <span class="hl">measurable visits.</span></h1>
+    <p class="lead">Who Send You connects website owners who need referral traffic with publishers who have real audiences. Create a campaign, choose your audience preferences and track verified visits from participating publisher placements.</p>
+    <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">Join the exchange</a><a class="btn ghost lg" href="/pricing">See pricing</a></div>
+    <p class="muted small">Publisher inventory is reviewed before campaigns are activated</p>
   </div>
   <div class="hero-card" aria-hidden="true">
     <div class="hc-head"><span>launch-week.campaign</span><span class="dot live">Live</span></div>
-    <div class="hc-num"><strong>6,482</strong><span>valid visits today · target range 3,000–10,000</span></div>
+    <div class="hc-num"><strong>6,482</strong><span>sample dashboard preview · illustrative data</span></div>
     <svg viewBox="0 0 300 90" class="spark"><polyline fill="none" stroke="var(--accent)" stroke-width="3" points="0,70 25,62 50,66 75,48 100,52 125,40 150,44 175,30 200,34 225,22 250,26 275,14 300,18"/></svg>
     <div class="hc-rows"><div><span>United States</span><b>41%</b></div><div><span>United Kingdom</span><b>18%</b></div><div><span>Canada</span><b>12%</b></div><div><span>Rejected (not charged)</span><b class="warn">7.9%</b></div></div>
     <p class="hc-note">Illustration</p>
@@ -76,16 +76,16 @@ export function home(user) {
 </div></section>
 
 <section id="how" class="section"><div class="wrap">
-  <p class="eyebrow center">How it works</p><h2 class="center">A clear process from brief to reporting</h2>
+  <p class="eyebrow center">How it works</p><h2 class="center">From publisher audience to website visit</h2>
   <div class="steps">
     <div class="step"><span class="n">1</span><h3>Share your campaign brief</h3><p>Add your landing page, choose target locations and devices, and define the delivery range that fits your objective.</p></div>
-    <div class="step"><span class="n">2</span><h3>Review and campaign setup</h3><p>Our team checks the landing page and campaign requirements, then makes the campaign eligible for matching publisher placements and connected paid-media sources.</p></div>
-    <div class="step"><span class="n">3</span><h3>Monitor delivery</h3><p>Visits are recorded through a campaign tracking link, checked against delivery rules and tagged for attribution in your analytics.</p></div>
+    <div class="step"><span class="n">2</span><h3>Review and campaign setup</h3><p>Your campaign enters review. We match it only when relevant, approved publisher inventory is available.</p></div>
+    <div class="step"><span class="n">3</span><h3>Monitor delivery</h3><p>Track referral visits, campaign status and credit usage from one simple dashboard.</p></div>
   </div>
 </div></section>
 
 <section id="features" class="section alt"><div class="wrap">
-  <p class="eyebrow center">Features</p><h2 class="center">Campaign controls with reporting built in</h2>
+  <p class="eyebrow center">Features</p><h2 class="center">Everything you need to manage referral campaigns</h2>
   <div class="features">
     <div class="feat"><h3>Flexible delivery ranges</h3><p>Set a daily delivery range that gives campaigns room to adapt while keeping activity within your agreed limits.</p></div>
     <div class="feat"><h3>Traffic quality checks</h3><p>Each tracked visit is checked for location, device, repeat activity and automated requests. Invalid activity is excluded from billable delivery.</p></div>
@@ -97,7 +97,7 @@ export function home(user) {
 </div></section>
 
 <section class="section"><div class="wrap">
-  <p class="eyebrow center">Pricing</p><h2 class="center">Plans for different campaign requirements.</h2>
+  <p class="eyebrow center">Simple INR pricing</p><h2 class="center">Choose the scale that fits your growth.</h2>
   ${pricingCards(user)}
 </div></section>
 
@@ -107,16 +107,16 @@ export function home(user) {
 </div></section>
 
 <section class="section cta"><div class="wrap center">
-  <h2>Make your next campaign measurable.</h2>
-  <p class="lead">Start with 2,500 complimentary credits and explore the campaign workflow.</p>
-  <a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">Create your first campaign</a>
+  <h2>Make every referral campaign accountable.</h2>
+  <p class="lead">Join a growing exchange built around real publisher audiences and transparent delivery.</p>
+  <a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">Get started</a>
 </div></section>` });
 }
 
 const faq = [
-  ['Where does campaign traffic come from?', 'Traffic is delivered through paid advertising placements on publisher networks. The campaign tracking link records visits that reach your landing page.'],
+  ['Where does campaign traffic come from?', 'From participating publisher websites that have been reviewed and approved. Availability depends on the active publisher network.'],
   ['Is this organic search traffic?', 'No. This is paid campaign traffic, not organic search traffic. It is tagged as paid activity in your analytics and is not represented as an SEO service.'],
-  ['How is delivery measured?', 'Visits are recorded through campaign-specific tracking links. Automated requests, repeat visits and activity outside the selected targeting rules are excluded from billable delivery.'],
+  ['How is delivery measured?', 'Campaign tracking links record visits and apply validation rules. Only visits that meet the published billing rules should be counted as delivered.'],
   ['What does "no credit limits" mean?', 'Credits never expire, unused credits always roll over, and every plan can top up at any time. Daily volume is capped by your plan so campaigns stay healthy.'],
   ['Are all campaign destinations accepted?', 'Campaign destinations are reviewed before launch. Pages that promote misleading claims, prohibited content or activity that violates advertising policies are not accepted.'],
   ['How do I cancel?', 'From the billing page, at any time. You keep your remaining credits.'],
@@ -125,7 +125,7 @@ const faq = [
 export function pricingPage(user) {
   return layout({ title: 'Pricing', user, body: `<section class="section"><div class="wrap">
     <p class="eyebrow center">Pricing</p><h1 class="center">Pay for clicks that count</h1>
-    <p class="lead center">Pick a monthly credit allowance. Spend it on any campaign, any time.</p>
+    <p class="lead center">Straightforward monthly plans, billed in Indian rupees. Credits are used only for eligible, verified referral visits.</p>
     ${pricingCards(user)}
     <div class="two-col">
       <div><h3>Credits per visit</h3>${geoTable}</div>
@@ -327,7 +327,7 @@ export function billingPage(user, { ledger, payments, stripeOn, devMode, flash }
     <div class="two-col">
       <div class="card"><h3>Credit history</h3><table class="table compact"><tbody>${ledger.map((l) => `<tr><td>${date(l.ts)}</td><td>${h(l.reason)}</td><td class="num ${l.delta < 0 ? 'neg' : 'pos'}">${l.delta > 0 ? '+' : ''}${fmt(l.delta)}</td></tr>`).join('') || '<tr><td class="muted">Nothing yet</td></tr>'}</tbody></table>
       <p class="muted small">Per-visit charges are shown on each campaign's report.</p></div>
-      <div class="card"><h3>Payments</h3><table class="table compact"><tbody>${payments.map((p) => `<tr><td>${date(p.ts)}</td><td>${h(PLANS[p.plan]?.name)}</td><td>${p.mode === 'test' ? 'test' : '$' + (p.amount_cents / 100).toFixed(2)}</td></tr>`).join('') || '<tr><td class="muted">No payments yet</td></tr>'}</tbody></table></div>
+      <div class="card"><h3>Payments</h3><table class="table compact"><tbody>${payments.map((p) => `<tr><td>${date(p.ts)}</td><td>${h(PLANS[p.plan]?.name)}</td><td>${p.mode === 'test' ? 'test' : '₹' + (p.amount_cents / 100).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td></tr>`).join('') || '<tr><td class="muted">No payments yet</td></tr>'}</tbody></table></div>
     </div></div></section>` });
 }
 
@@ -411,7 +411,7 @@ export function utmPage(user) {
 export function policyPage(user) {
   return layout({ title: 'Acceptable use', user, body: `<section class="section"><div class="wrap narrow prose">
     <h1>Acceptable use policy</h1>
-    <p>Who Send You supports managed paid-media campaign delivery. To protect customers, publishers and audiences, campaign destinations are reviewed and campaigns are declined when they:</p>
+    <p>Who Send You is a publisher-powered referral traffic exchange connecting advertisers with approved publisher websites. To protect customers, publishers and audiences, campaign destinations are reviewed and campaigns are declined when they:</p>
     <ul><li>show pay-per-click or pay-per-impression ads (AdSense, Ezoic, Mediavine and similar);</li>
     <li>try to fake searches, search-result clicks, map directions, reviews, votes or social media activity;</li>
     <li>aim to make an audience look bigger to investors, buyers, advertisers or sponsors;</li>
