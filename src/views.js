@@ -55,7 +55,7 @@ export function home(user) {
   <div>
     <p class="eyebrow">Paid-ad traffic, fully accounted for</p>
     <h1>Real visitors.<br><span class="hl">Every click</span> on the record.</h1>
-    <p class="lead">Who Send You buys ad placements on publisher networks and sends the people who click straight to your page. You set the countries, devices and a daily range, and only pay credits for clicks that pass our checks.</p>
+    <p class="lead">Who Send You distributes sponsored placements through approved publisher websites and connected paid-media sources. You set the countries, devices and daily volume, and pay credits only for qualifying visits that reach your page.</p>
     <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">Start with 2,500 free credits</a><a class="btn ghost lg" href="/pricing">See pricing</a></div>
     <p class="muted small">No card needed · Credits never expire · Cancel any time</p>
   </div>
@@ -79,7 +79,7 @@ export function home(user) {
   <p class="eyebrow center">How it works</p><h2 class="center">A clear process from brief to reporting</h2>
   <div class="steps">
     <div class="step"><span class="n">1</span><h3>Share your campaign brief</h3><p>Add your landing page, choose target locations and devices, and define the delivery range that fits your objective.</p></div>
-    <div class="step"><span class="n">2</span><h3>Review and campaign setup</h3><p>Our team checks the landing page and campaign requirements, then configures the matching paid placements for launch.</p></div>
+    <div class="step"><span class="n">2</span><h3>Review and campaign setup</h3><p>Our team checks the landing page and campaign requirements, then makes the campaign eligible for matching publisher placements and connected paid-media sources.</p></div>
     <div class="step"><span class="n">3</span><h3>Monitor delivery</h3><p>Visits are recorded through a campaign tracking link, checked against delivery rules and tagged for attribution in your analytics.</p></div>
   </div>
 </div></section>
