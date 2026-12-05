@@ -42,7 +42,7 @@ app.get('/publisher/frame/:key', (req, res) => {
   });
   if (!eligible.length) return res.status(204).end();
   const c = eligible[Math.floor(Math.random() * eligible.length)];
-  const host = new URL(c.url).hostname.replace(/^www\\./, '');
+  const host = new URL(c.url).hostname.replace(/^www\./, '');
   const safeName = String(c.name).replace(/[&<>\"']/g, '');
   const html = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif}.ad{height:100px;border:1px solid #ddd;border-radius:9px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#161616;text-decoration:none;background:#fff}.copy{min-width:0}.label{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.08em}.title{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0}.host{font-size:12px;color:#666}.cta{flex:none;border-radius:6px;background:#161616;color:white;padding:9px 11px;font-weight:700;font-size:12px}</style></head><body><a class="ad" href="/go/' + encodeURIComponent(c.slug) + '" target="_top" rel="sponsored noopener"><div class="copy"><div class="label">Sponsored</div><div class="title">' + safeName + '</div><div class="host">' + host + '</div></div><span class="cta">Visit website</span></a></body></html>';
   res.set('Cache-Control', 'no-store').type('html').send(html);
