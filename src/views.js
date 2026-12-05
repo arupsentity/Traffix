@@ -3,7 +3,7 @@ import { PLANS, PLAN_ORDER, GEOS, plan, fmt } from './plans.js';
 export const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const date = (t) => new Date(t).toISOString().slice(0, 10);
 
-const logo = `<a class="logo" href="/" aria-label="Who Sent You? home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="10" fill="var(--ink)"/><circle cx="20.5" cy="6.5" r="3" fill="var(--accent)"/><path d="M17.5 11.5l-4 5.5 4.5 2.5 3.5-4 3.5 2.5 2 5M15 17l-5 1.5-3 4M17.5 20l-2 5-5 3M18 12l5 1 3 4" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Who Sent You?</span></a>`;
+const logo = `<a class="logo" href="/" aria-label="Who Send You home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="10" fill="var(--ink)"/><circle cx="20.5" cy="6.5" r="3" fill="var(--accent)"/><path d="M17.5 11.5l-4 5.5 4.5 2.5 3.5-4 3.5 2.5 2 5M15 17l-5 1.5-3 4M17.5 20l-2 5-5 3M18 12l5 1 3 4" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Who Send You</span></a>`;
 
 export function layout({ title, user, body, app = false, flash = '' }) {
   const nav = app
@@ -13,7 +13,7 @@ export function layout({ title, user, body, app = false, flash = '' }) {
     : `<nav class="nav-links"><a href="/#how">How it works</a><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/#faq">FAQ</a></nav>
        <div class="nav-cta">${user ? '<a class="btn sm" href="/app">Dashboard</a>' : '<a class="link" href="/login">Log in</a><a class="btn sm" href="/signup">Start free</a>'}</div>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${h(title)} · Who Sent You?</title><meta name="description" content="Who Sent You? helps teams plan, launch and monitor paid traffic campaigns with clear targeting, click validation and campaign reporting.">
+<title>${h(title)} · Who Send You</title><meta name="description" content="Who Send You helps teams plan, launch and monitor paid traffic campaigns with clear targeting, click validation and campaign reporting.">
 <link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.svg"></head>
 <body class="${app ? 'is-app' : ''}"><header class="topbar"><div class="wrap bar">${logo}${nav}</div></header>
 ${flash ? `<div class="wrap"><div class="flash">${h(flash)}</div></div>` : ''}
@@ -22,7 +22,7 @@ ${flash ? `<div class="wrap"><div class="flash">${h(flash)}</div></div>` : ''}
 <div>${logo}<p class="muted">Targeted visitors from paid ad placements.<br>Every click checked, counted and tagged.</p></div>
 <div><h4>Product</h4><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/app/api">API</a></div>
 <div><h4>Company</h4><a href="/policy">Acceptable use</a><a href="/#faq">FAQ</a><a href="/policy">Policies and support</a></div>
-</div><div class="wrap fine">© ${new Date().getFullYear()} Who Sent You? | Campaign delivery, traffic validation and reporting for teams that value clear visibility.</div></footer>
+</div><div class="wrap fine">© ${new Date().getFullYear()} Who Send You | Campaign delivery, traffic validation and reporting for teams that value clear visibility.</div></footer>
 </body></html>`;
 }
 
@@ -55,7 +55,7 @@ export function home(user) {
   <div>
     <p class="eyebrow">Paid-ad traffic, fully accounted for</p>
     <h1>Real visitors.<br><span class="hl">Every click</span> on the record.</h1>
-    <p class="lead">Who Sent You? buys ad placements on publisher networks and sends the people who click straight to your page. You set the countries, devices and a daily range, and only pay credits for clicks that pass our checks.</p>
+    <p class="lead">Who Send You buys ad placements on publisher networks and sends the people who click straight to your page. You set the countries, devices and a daily range, and only pay credits for clicks that pass our checks.</p>
     <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">Start with 2,500 free credits</a><a class="btn ghost lg" href="/pricing">See pricing</a></div>
     <p class="muted small">No card needed · Credits never expire · Cancel any time</p>
   </div>
@@ -309,7 +309,7 @@ function launchChecklist(user, c, link, publicBase) {
   if (!user.is_admin) return '<div class="note ok">Approved and running. Visitors start arriving as our ad placements go live; this page updates with every click.</div>';
   return `<div class="card"><h3>Start sending visitors</h3>
     <p class="muted small">This campaign is running but no one has clicked yet. Visitors come from an ad campaign you run on an ad network, pointed at the tracking link below.</p>
-    ${publicBase ? '' : '<div class="note bad"><b>Your tracking link is on localhost.</b> Ad networks and real visitors can\'t reach your computer. Deploy Who Sent You? to a public server (e.g. Render, Railway, a VPS), set BASE_URL in .env to its https address, and use that tracking link.</div>'}
+    ${publicBase ? '' : '<div class="note bad"><b>Your tracking link is on localhost.</b> Ad networks and real visitors can\'t reach your computer. Deploy Who Send You to a public server (e.g. Render, Railway, a VPS), set BASE_URL in .env to its https address, and use that tracking link.</div>'}
     <ol class="checklist">
       <li>Open an advertiser account on a network such as Google Ads, Meta Ads, Taboola, PropellerAds or Adsterra and add funds.</li>
       <li>Create a campaign with destination URL <code>${h(link)}</code></li>
@@ -391,7 +391,7 @@ export function utmPage(user) {
 export function policyPage(user) {
   return layout({ title: 'Acceptable use', user, body: `<section class="section"><div class="wrap narrow prose">
     <h1>Acceptable use policy</h1>
-    <p>Who Sent You? supports managed paid-media campaign delivery. To protect customers, publishers and audiences, campaign destinations are reviewed and campaigns are declined when they:</p>
+    <p>Who Send You supports managed paid-media campaign delivery. To protect customers, publishers and audiences, campaign destinations are reviewed and campaigns are declined when they:</p>
     <ul><li>show pay-per-click or pay-per-impression ads (AdSense, Ezoic, Mediavine and similar);</li>
     <li>try to fake searches, search-result clicks, map directions, reviews, votes or social media activity;</li>
     <li>aim to make an audience look bigger to investors, buyers, advertisers or sponsors;</li>
