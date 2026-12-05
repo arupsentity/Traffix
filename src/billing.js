@@ -26,7 +26,7 @@ export async function createCheckout(user, planId, baseUrl) {
   const session = await stripe('checkout/sessions', {
     mode: 'subscription',
     'line_items[0][quantity]': '1',
-    'line_items[0][price_data][currency]': 'usd',
+    'line_items[0][price_data][currency]': 'inr',
     'line_items[0][price_data][unit_amount]': String(p.price * 100),
     'line_items[0][price_data][recurring][interval]': 'month',
     'line_items[0][price_data][product_data][name]': `Who Sent You? ${p.name}`,
