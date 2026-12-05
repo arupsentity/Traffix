@@ -13,7 +13,7 @@ export function layout({ title, user, body, app = false, flash = '' }) {
     : `<nav class="nav-links"><a href="/#how">How it works</a><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/#faq">FAQ</a><a href="/publishers">Publishers</a></nav>
        <div class="nav-cta">${user ? '<a class="btn sm" href="/app">Dashboard</a>' : '<a class="link" href="/login">Log in</a><a class="btn sm" href="/signup">Start free</a>'}</div>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${h(title)} · Who Send You</title><meta name="description" content="Who Send You helps teams plan, launch and monitor paid traffic campaigns with clear targeting, click validation and campaign reporting.">
+<title>${h(title)} · Who Send You</title><meta name="description" content="Who Send You connects advertisers and independent publishers through a transparent referral traffic exchange.">
 <meta name="theme-color" content="#0B1020"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800;900&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.svg"></head>
 <body class="${app ? 'is-app' : ''}"><header class="topbar"><div class="wrap bar">${logo}${nav}</div></header>
 ${flash ? `<div class="wrap"><div class="flash">${h(flash)}</div></div>` : ''}
@@ -60,7 +60,7 @@ export function home(user) {
     <p class="muted small">Publisher inventory is reviewed before campaigns are activated</p>
   </div>
   <div class="hero-card" aria-hidden="true">
-    <div class="hc-head"><span>launch-week.campaign</span><span class="dot live">Live</span></div>
+    <div class="hc-head"><span>launch-week.campaign</span><span class="dot live">Preview</span></div>
     <div class="hc-num"><strong>6,482</strong><span>sample dashboard preview · illustrative data</span></div>
     <svg viewBox="0 0 300 90" class="spark"><polyline fill="none" stroke="var(--accent)" stroke-width="3" points="0,70 25,62 50,66 75,48 100,52 125,40 150,44 175,30 200,34 225,22 250,26 275,14 300,18"/></svg>
     <div class="hc-rows"><div><span>United States</span><b>41%</b></div><div><span>United Kingdom</span><b>18%</b></div><div><span>Canada</span><b>12%</b></div><div><span>Rejected (not charged)</span><b class="warn">7.9%</b></div></div>
@@ -69,10 +69,10 @@ export function home(user) {
 </div></section>
 
 <section class="strip"><div class="wrap strip-row">
-  <div><strong>30</strong><span>countries targetable</span></div>
-  <div><strong>6</strong><span>checks on every click</span></div>
-  <div><strong>0</strong><span>credits for rejected clicks</span></div>
-  <div><strong>∞</strong><span>credit lifetime</span></div>
+  <div><strong>01</strong><span>One campaign workspace</span></div>
+  <div><strong>02</strong><span>Publisher-first inventory</span></div>
+  <div><strong>03</strong><span>Referral visit tracking</span></div>
+  <div><strong>04</strong><span>Transparent credit ledger</span></div>
 </div></section>
 
 <section id="how" class="section"><div class="wrap">
@@ -82,6 +82,13 @@ export function home(user) {
     <div class="step"><span class="n">2</span><h3>Review and campaign setup</h3><p>Your campaign enters review. We match it only when relevant, approved publisher inventory is available.</p></div>
     <div class="step"><span class="n">3</span><h3>Monitor delivery</h3><p>Track referral visits, campaign status and credit usage from one simple dashboard.</p></div>
   </div>
+</div></section>
+
+<section class="section"><div class="wrap narrow center">
+  <p class="eyebrow">Our business objective</p>
+  <h2>Make audience access simpler, fairer and more transparent.</h2>
+  <p class="lead center">Who Send You is building a two-sided marketplace where website owners can discover referral traffic opportunities and independent publishers can make their existing audiences available for relevant sponsored recommendations.</p>
+  <p class="muted">Our focus is real publisher partnerships, clear campaign terms, measurable referrals and honest reporting. We do not manufacture visits or sell search-ranking manipulation.</p>
 </div></section>
 
 <section id="features" class="section alt"><div class="wrap">
