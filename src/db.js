@@ -156,3 +156,16 @@ CREATE INDEX IF NOT EXISTS publisher_applications_status ON publisher_applicatio
 `);
 
 addColumn('publisher_applications', 'publisher_key', 'TEXT');
+addColumn('visits', 'publisher_id', 'INTEGER');
+db.exec(`
+CREATE TABLE IF NOT EXISTS publisher_impressions (
+  id INTEGER PRIMARY KEY,
+  publisher_id INTEGER NOT NULL REFERENCES publisher_applications(id) ON DELETE CASCADE,
+  day TEXT NOT NULL,
+  ts INTEGER NOT NULL,
+  country TEXT NOT NULL DEFAULT 'ZZ',
+  device TEXT NOT NULL DEFAULT 'unknown'
+);
+CREATE INDEX IF NOT EXISTS publisher_impressions_daily ON publisher_impressions(publisher_id, day);
+CREATE INDEX IF NOT EXISTS visits_publisher ON visits(publisher_id, ts);
+`);
