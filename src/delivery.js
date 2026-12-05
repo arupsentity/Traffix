@@ -35,7 +35,7 @@ const deviceOf = (ua) => (/Mobi|Android|iPhone|iPad/i.test(ua) ? 'mobile' : 'des
 
 function withUtm(url, slug) {
   const u = new URL(url);
-  if (!u.searchParams.has('utm_source')) u.searchParams.set('utm_source', 'traffix');
+  if (!u.searchParams.has('utm_source')) u.searchParams.set('utm_source', 'whosentyou');
   if (!u.searchParams.has('utm_medium')) u.searchParams.set('utm_medium', 'paid');
   if (!u.searchParams.has('utm_campaign')) u.searchParams.set('utm_campaign', slug);
   return u.toString();
