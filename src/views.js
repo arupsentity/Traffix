@@ -3,7 +3,7 @@ import { PLANS, PLAN_ORDER, GEOS, plan, fmt } from './plans.js';
 export const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const date = (t) => new Date(t).toISOString().slice(0, 10);
 
-const logo = `<a class="logo" href="/" aria-label="TRAF home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--ink)"/><path d="M7 8h18v4h-7v12h-4V12H7z" fill="var(--accent)"/></svg><span>TRAF</span></a>`;
+const logo = `<a class="logo" href="/" aria-label="Who Sent You? home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="10" fill="var(--ink)"/><circle cx="20.5" cy="6.5" r="3" fill="var(--accent)"/><path d="M17.5 11.5l-4 5.5 4.5 2.5 3.5-4 3.5 2.5 2 5M15 17l-5 1.5-3 4M17.5 20l-2 5-5 3M18 12l5 1 3 4" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Who Sent You?</span></a>`;
 
 export function layout({ title, user, body, app = false, flash = '' }) {
   const nav = app
@@ -13,7 +13,7 @@ export function layout({ title, user, body, app = false, flash = '' }) {
     : `<nav class="nav-links"><a href="/#how">How it works</a><a href="/#features">Features</a><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/#faq">FAQ</a></nav>
        <div class="nav-cta">${user ? '<a class="btn sm" href="/app">Dashboard</a>' : '<a class="link" href="/login">Log in</a><a class="btn sm" href="/signup">Start free</a>'}</div>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${h(title)} · TRAF</title><meta name="description" content="TRAF delivers targeted website visitors from paid ad placements, tracked click by click and verifiable in GA4.">
+<title>${h(title)} · Who Sent You?</title><meta name="description" content="Who Sent You? helps teams plan, launch and monitor paid traffic campaigns with clear targeting, click validation and campaign reporting.">
 <link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.svg"></head>
 <body class="${app ? 'is-app' : ''}"><header class="topbar"><div class="wrap bar">${logo}${nav}</div></header>
 ${flash ? `<div class="wrap"><div class="flash">${h(flash)}</div></div>` : ''}
@@ -21,8 +21,8 @@ ${flash ? `<div class="wrap"><div class="flash">${h(flash)}</div></div>` : ''}
 <footer class="footer"><div class="wrap foot">
 <div>${logo}<p class="muted">Targeted visitors from paid ad placements.<br>Every click checked, counted and tagged.</p></div>
 <div><h4>Product</h4><a href="/pricing">Pricing</a><a href="/tools/utm">UTM builder</a><a href="/app/api">API</a></div>
-<div><h4>Company</h4><a href="/policy">Acceptable use</a><a href="/#faq">FAQ</a><a href="mailto:support@traf.example">Support</a></div>
-</div><div class="wrap fine">© ${new Date().getFullYear()} TRAF. Visits come from paid advertising. They are not organic search traffic and do not change search rankings.</div></footer>
+<div><h4>Company</h4><a href="/policy">Acceptable use</a><a href="/#faq">FAQ</a><a href="mailto:support@whosentyou.example">Support</a></div>
+</div><div class="wrap fine">© ${new Date().getFullYear()} Who Sent You?. Campaign delivery, traffic validation and reporting for teams that want clear visibility.</div></footer>
 </body></html>`;
 }
 
@@ -55,7 +55,7 @@ export function home(user) {
   <div>
     <p class="eyebrow">Paid-ad traffic, fully accounted for</p>
     <h1>Real visitors.<br><span class="hl">Every click</span> on the record.</h1>
-    <p class="lead">TRAF buys ad placements on publisher networks and sends the people who click straight to your page. You set the countries, devices and a daily range, and only pay credits for clicks that pass our checks.</p>
+    <p class="lead">Who Sent You? buys ad placements on publisher networks and sends the people who click straight to your page. You set the countries, devices and a daily range, and only pay credits for clicks that pass our checks.</p>
     <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">Start with 2,500 free credits</a><a class="btn ghost lg" href="/pricing">See pricing</a></div>
     <p class="muted small">No card needed · Credits never expire · Cancel any time</p>
   </div>
@@ -76,28 +76,28 @@ export function home(user) {
 </div></section>
 
 <section id="how" class="section"><div class="wrap">
-  <p class="eyebrow center">How it works</p><h2 class="center">From URL to visitors in three steps</h2>
+  <p class="eyebrow center">How it works</p><h2 class="center">A clear process from brief to reporting</h2>
   <div class="steps">
-    <div class="step"><span class="n">1</span><h3>Create a campaign</h3><p>Add your page, choose countries and devices, and set a daily range such as 3,000 to 10,000 visits.</p></div>
-    <div class="step"><span class="n">2</span><h3>We review and launch</h3><p>Every landing page is reviewed by a person. Approved campaigns run as ads on our publisher networks.</p></div>
-    <div class="step"><span class="n">3</span><h3>Watch it land</h3><p>Each click passes through your tracking link, is checked and tagged with UTMs, so you can match it in GA4.</p></div>
+    <div class="step"><span class="n">1</span><h3>Share your campaign brief</h3><p>Add your landing page, choose target locations and devices, and define the delivery range that fits your objective.</p></div>
+    <div class="step"><span class="n">2</span><h3>Review and campaign setup</h3><p>Our team checks the landing page and campaign requirements, then configures the matching paid placements for launch.</p></div>
+    <div class="step"><span class="n">3</span><h3>Monitor delivery</h3><p>Visits are recorded through a campaign tracking link, checked against delivery rules and tagged for attribution in your analytics.</p></div>
   </div>
 </div></section>
 
 <section id="features" class="section alt"><div class="wrap">
-  <p class="eyebrow center">Features</p><h2 class="center">Built for people who check their analytics</h2>
+  <p class="eyebrow center">Features</p><h2 class="center">Campaign controls with reporting built in</h2>
   <div class="features">
-    <div class="feat"><h3>Variable daily volume</h3><p>Give a range, not a number. Delivery changes day to day inside it, the way real traffic does.</p></div>
-    <div class="feat"><h3>Click-level checks</h3><p>Automated agents, prefetches, wrong countries, wrong devices and repeat clicks within 24 hours are logged and never charged.</p></div>
-    <div class="feat"><h3>GA4-ready UTMs</h3><p>Every visit arrives with utm_source=traf, utm_medium=paid and your campaign ID.</p></div>
-    <div class="feat"><h3>Credits that last</h3><p>No expiry and no rollover caps. Pause a campaign for a month and your balance waits.</p></div>
-    <div class="feat"><h3>Live reporting</h3><p>Daily delivered vs rejected visits, countries, devices and rejection reasons. Export it to CSV.</p></div>
-    <div class="feat"><h3>REST API</h3><p>List campaigns, read stats and pause or resume from your own tools on Growth and Agency.</p></div>
+    <div class="feat"><h3>Flexible delivery ranges</h3><p>Set a daily delivery range that gives campaigns room to adapt while keeping activity within your agreed limits.</p></div>
+    <div class="feat"><h3>Traffic quality checks</h3><p>Each tracked visit is checked for location, device, repeat activity and automated requests. Invalid activity is excluded from billable delivery.</p></div>
+    <div class="feat"><h3>Analytics attribution</h3><p>Campaign links include UTM parameters so visits can be identified in GA4 and other analytics tools.</p></div>
+    <div class="feat"><h3>Transparent credit usage</h3><p>Your dashboard shows available credits and the amount used by each campaign. Unused credits remain available.</p></div>
+    <div class="feat"><h3>Campaign reporting</h3><p>Review delivered and excluded visits, location and device breakdowns, and daily activity. Export reports when needed.</p></div>
+    <div class="feat"><h3>API access</h3><p>Connect campaign data with your own workflows using the REST API on eligible plans.</p></div>
   </div>
 </div></section>
 
 <section class="section"><div class="wrap">
-  <p class="eyebrow center">Pricing</p><h2 class="center">Four plans. Same honest traffic.</h2>
+  <p class="eyebrow center">Pricing</p><h2 class="center">Plans for different campaign requirements.</h2>
   ${pricingCards(user)}
 </div></section>
 
@@ -114,11 +114,11 @@ export function home(user) {
 }
 
 const faq = [
-  ['Where do the visitors come from?', 'From display, native and pop-under ad placements on publisher networks we buy from. A visit is counted when a person clicks one of those ads and reaches your tracking link.'],
-  ['Is this organic traffic? Will it help my SEO?', 'No. It is paid advertising traffic, and it does not change your search rankings. Your analytics will show it under utm_medium=paid. Anyone who sells "organic traffic" on demand is selling something else.'],
-  ['Do you use bots?', 'No. TRAF has no visit generator. Clicks that look automated are rejected and not charged, and you can see every rejection reason in your report.'],
+  ['Where does campaign traffic come from?', 'Traffic is delivered through paid advertising placements on publisher networks. The campaign tracking link records visits that reach your landing page.'],
+  ['Is this organic search traffic?', 'No. This is paid campaign traffic, not organic search traffic. It is tagged as paid activity in your analytics and is not represented as an SEO service.'],
+  ['How is delivery measured?', 'Visits are recorded through campaign-specific tracking links. Automated requests, repeat visits and activity outside the selected targeting rules are excluded from billable delivery.'],
   ['What does "no credit limits" mean?', 'Credits never expire, unused credits always roll over, and every plan can top up at any time. Daily volume is capped by your plan so campaigns stay healthy.'],
-  ['Can I send traffic to pages with ads on them?', 'No. Paid traffic on pages that earn from ads breaks ad-network rules and gets publisher accounts closed. We reject those campaigns at review.'],
+  ['Are all campaign destinations accepted?', 'Campaign destinations are reviewed before launch. Pages that promote misleading claims, prohibited content or activity that violates advertising policies are not accepted.'],
   ['How do I cancel?', 'From the billing page, at any time. You keep your remaining credits.'],
 ];
 
@@ -309,7 +309,7 @@ function launchChecklist(user, c, link, publicBase) {
   if (!user.is_admin) return '<div class="note ok">Approved and running. Visitors start arriving as our ad placements go live; this page updates with every click.</div>';
   return `<div class="card"><h3>Start sending visitors</h3>
     <p class="muted small">This campaign is running but no one has clicked yet. Visitors come from an ad campaign you run on an ad network, pointed at the tracking link below.</p>
-    ${publicBase ? '' : '<div class="note bad"><b>Your tracking link is on localhost.</b> Ad networks and real visitors can\'t reach your computer. Deploy TRAF to a public server (e.g. Render, Railway, a VPS), set BASE_URL in .env to its https address, and use that tracking link.</div>'}
+    ${publicBase ? '' : '<div class="note bad"><b>Your tracking link is on localhost.</b> Ad networks and real visitors can\'t reach your computer. Deploy Who Sent You? to a public server (e.g. Render, Railway, a VPS), set BASE_URL in .env to its https address, and use that tracking link.</div>'}
     <ol class="checklist">
       <li>Open an advertiser account on a network such as Google Ads, Meta Ads, Taboola, PropellerAds or Adsterra and add funds.</li>
       <li>Create a campaign with destination URL <code>${h(link)}</code></li>
@@ -391,14 +391,14 @@ export function utmPage(user) {
 export function policyPage(user) {
   return layout({ title: 'Acceptable use', user, body: `<section class="section"><div class="wrap narrow prose">
     <h1>Acceptable use policy</h1>
-    <p>TRAF sends visitors who click paid ads. To keep that traffic useful and lawful, we review every landing page and refuse campaigns that:</p>
+    <p>Who Sent You? supports managed paid-media campaign delivery. To protect customers, publishers and audiences, campaign destinations are reviewed and campaigns are declined when they:</p>
     <ul><li>show pay-per-click or pay-per-impression ads (AdSense, Ezoic, Mediavine and similar);</li>
     <li>try to fake searches, search-result clicks, map directions, reviews, votes or social media activity;</li>
     <li>aim to make an audience look bigger to investors, buyers, advertisers or sponsors;</li>
     <li>host malware, phishing, scams, adult content, hidden links or forced downloads;</li>
     <li>break the law where the visitors are.</li></ul>
     <h2>What we promise</h2>
-    <p>No bots, no visit generators, no fake engagement. Clicks we flag as invalid are recorded with a reason and never charged. TRAF traffic is paid advertising traffic. It is not organic search traffic and does not affect search rankings.</p>
+    <p>We do not sell automated visits, fabricated engagement or search-ranking manipulation. Tracked visits are checked against campaign rules, and invalid activity is excluded from billable delivery. All traffic is represented as paid campaign activity.</p>
     <h2>Refunds</h2><p>Unused credits from paid plans can be refunded within 30 days of purchase. Delivered visits cannot.</p>
   </div></section>` });
 }
