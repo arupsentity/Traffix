@@ -60,12 +60,12 @@ export function home(user) {
     <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">I want more visitors</a><a class="btn ghost lg" href="/publishers">I have a website</a></div>
     <p class="muted small">Already have a website? <a href="/publishers">Become a publisher partner</a></p>
   </div>
-  <div class="hero-card" aria-hidden="true">
-    <div class="hc-head"><span>A website partnership</span><span class="dot live">How it works</span></div>
-    <div class="hc-num"><strong>New audiences</strong><span>Advertisers meet publishers</span></div>
-    <svg viewBox="0 0 300 90" class="spark"><polyline fill="none" stroke="var(--accent)" stroke-width="3" points="0,70 25,62 50,66 75,48 100,52 125,40 150,44 175,30 200,34 225,22 250,26 275,14 300,18"/></svg>
-    <div class="hc-rows"><div><span>Advertisers</span><b>Share a website</b></div><div><span>Publishers</span><b>Share an audience</b></div><div><span>Who Send You</span><b>Brings them together</b></div></div>
-    <p class="hc-note">Illustration</p>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <span class="sparkle sp-one">✳</span><span class="sparkle sp-two">✦</span><span class="sparkle sp-three">✧</span>
+    <div class="network-core"><span class="core-mark">↗</span><strong>Who Send You</strong><small>Websites connect here</small></div>
+    <div class="float-card float-top"><span class="mini-icon coral">↗</span><span><b>Advertisers</b><small>Introduce your website</small></span></div>
+    <div class="float-card float-bottom"><span class="mini-icon mint">◎</span><span><b>Publishers</b><small>Share your audience</small></span></div>
   </div>
 </div></section>
 
