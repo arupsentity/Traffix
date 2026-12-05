@@ -1,9 +1,6 @@
 # Who Sent You?
 
-A campaign management and paid-traffic delivery platform. Customers create campaign
-requests, select targeting and delivery ranges, and monitor tracked visits through a
-campaign dashboard. The platform records, validates and reports visits delivered through
-paid advertising placements configured by the operator on publisher networks.
+A bulk website traffic delivery platform foundation. Customers create campaigns, select targeting and delivery ranges, and monitor tracked visits. Traffic can reach campaigns through approved publisher placements or external paid-media sources. The platform records, validates and reports qualifying visits; traffic volume depends on connected and active supply.
 
 ## Run it
 
@@ -23,6 +20,16 @@ The first account you create is the admin.
 - **Google sign-in.** Create an OAuth client ID (Web application) in Google Cloud Console, add
   `<BASE_URL>/auth/google/callback` as an authorized redirect URI, and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
   The "Continue with Google" button appears once both are set. A Google account with the same email as an existing account signs into it.
+
+## Publisher supply network
+
+- Prospective publishers apply at `/publishers` with their website, estimated monthly visitors and traffic-source details.
+- Admins review applications at `/admin`. Approving an application issues a publisher placement key and reveals an embed snippet.
+- The publisher installs the supplied `publisher.js` snippet on an approved website. The widget requests a relevant active campaign and displays a clearly labelled sponsored placement.
+- A visitor who chooses to click is sent through the campaign tracking route. Existing geo/device checks, duplicate filtering, daily limits and credit accounting apply.
+- An approved application is not the same as a live publisher integration. Real delivery starts only after the publisher installs the snippet on a site with genuine audience traffic. The network grows as more publishers are approved and integrated.
+
+This is the first-party publisher placement foundation. It does not create visitors by itself, guarantee volume, or turn impressions into visits. External ad-network buying is still a separate supply channel and must use real provider accounts and budgets.
 
 ## Landing pages
 
