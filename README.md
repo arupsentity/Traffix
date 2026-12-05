@@ -1,11 +1,9 @@
-# Traffix
+# Who Sent You?
 
-A paid ad-traffic platform: customers buy credits, create campaigns, and receive
-visitors who click ads you run on publisher networks. Every click passes through a
-Traffix tracking link, where it is checked, counted, charged and forwarded with UTM tags.
-
-There is no visit generator. Traffix measures and bills real clicks. The visitors come
-from ad campaigns you (the operator) run on ad networks.
+A campaign management and paid-traffic delivery platform. Customers create campaign
+requests, select targeting and delivery ranges, and monitor tracked visits through a
+campaign dashboard. The platform records, validates and reports visits delivered through
+paid advertising placements configured by the operator on publisher networks.
 
 ## Run it
 
@@ -38,11 +36,11 @@ Adding a new landing page to an approved campaign sends it back to review (not f
 1. A customer creates a campaign: landing page, geo group, device, daily range (e.g. 3,000–10,000).
 2. An admin reviews the landing page at `/admin` (or with **Approve and start** on the campaign page) and approves it. Campaigns created by an admin go live at once.
 3. The admin creates a matching campaign on an ad network (native, display or pop-under:
-   e.g. PropellerAds, Adsterra, RichAds, Taboola) with the Traffix **tracking link** as the destination URL,
+   e.g. PropellerAds, Adsterra, RichAds, Taboola) with the Who Sent You? **tracking link** as the destination URL,
    the same country/device targeting, and a daily budget that covers the range.
-4. Each click hits `/go/<slug>`. Traffix rejects automated agents, prefetches, wrong
+4. Each click hits `/go/<slug>`. Who Sent You? rejects automated agents, prefetches, wrong
    country/device and repeat clicks within 24 hours (logged, never charged), enforces
-   today's target, deducts credits, and redirects to the page with `utm_source=traffix&utm_medium=paid`.
+   today's target, deducts credits, and redirects to the page with `utm_source=whosentyou&utm_medium=paid`.
 5. When a customer runs out of credits the campaign switches to *Out of credits*; pause the
    ad-network campaign too. Clicks that arrive while a campaign isn't running are forwarded
    but not counted.
