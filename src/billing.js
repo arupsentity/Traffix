@@ -29,7 +29,7 @@ export async function createCheckout(user, planId, baseUrl) {
     'line_items[0][price_data][currency]': 'usd',
     'line_items[0][price_data][unit_amount]': String(p.price * 100),
     'line_items[0][price_data][recurring][interval]': 'month',
-    'line_items[0][price_data][product_data][name]': `Traffix ${p.name}`,
+    'line_items[0][price_data][product_data][name]': `Who Sent You? ${p.name}`,
     client_reference_id: String(user.id),
     customer_email: user.email,
     'metadata[plan]': planId,
