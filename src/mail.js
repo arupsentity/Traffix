@@ -1,9 +1,9 @@
-// Outgoing email over SMTP (works with Google Workspace/Gmail app passwords, Brevo, Zoho, SES, Resend SMTP...).
-// Without SMTP settings, emails are printed to the server terminal instead so local development still works.
+// Outgoing email over SMTP (Google Workspace/Gmail, Brevo, Zoho, SES, Resend SMTP, etc.).
 import nodemailer from 'nodemailer';
 
 const HOST = process.env.SMTP_HOST || '';
 const FROM = process.env.MAIL_FROM || process.env.SMTP_USER || 'Traffix <no-reply@localhost>';
+const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
 
 export const mailEnabled = () => Boolean(HOST);
 
@@ -16,12 +16,18 @@ const transport = HOST
   })
   : null;
 
-/** Send an email. Returns true when it was handed to the SMTP server, false when only logged. */
+/** Send an email. In production, missing SMTP is a hard error; never log verification links. */
 export async function sendMail({ to, subject, text, html }) {
   if (!transport) {
-    console.log(`\n[mail] SMTP is not configured, so this email was NOT sent. Set SMTP_HOST in .env to send real email.\n  To: ${to}\n  Subject: ${subject}\n  ${text.replace(/\n/g, '\n  ')}\n`);
+    if (isProduction) {
+      throw new Error('Email delivery is not configured. Add SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and MAIL_FROM to the production environment.');
+    }
+
+    // Local-only development fallback. Never use this path on a deployed server.
+    console.log(`\n[mail] Local development only: email not sent.\n  To: ${to}\n  Subject: ${subject}\n  ${text.replace(/\n/g, '\n  ')}\n`);
     return false;
   }
+
   await transport.sendMail({ from: FROM, to, subject, text, html });
   return true;
 }
