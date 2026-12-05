@@ -26,6 +26,27 @@ app.use((req, res, next) => {
 // Stripe needs the raw body to verify signatures, so this route comes first.
 app.post('/stripe/webhook', express.raw({ type: 'application/json' }), handleWebhook);
 
+app.get('/publisher/frame/:key', (req, res) => {
+  const publisher = db.prepare("SELECT id FROM publisher_applications WHERE publisher_key = ? AND status = 'approved'").get(String(req.params.key || ''));
+  if (!publisher) return res.status(404).type('html').send('Publisher placement unavailable');
+  const ua = String(req.headers['user-agent'] || '');
+  const device = /Mobi|Android|iPhone|iPad/i.test(ua) ? 'mobile' : 'desktop';
+  const ctry = String(req.headers['cf-ipcountry'] || req.headers['x-vercel-ip-country'] || 'ZZ').toUpperCase().slice(0, 2);
+  const candidates = db.prepare("SELECT c.*, u.credits FROM campaigns c JOIN users u ON u.id = c.user_id WHERE c.status = 'active' AND u.credits >= c.credits_per_visit ORDER BY c.id").all();
+  const eligible = candidates.filter((c) => {
+    if (c.device !== 'all' && c.device !== device) return false;
+    const allowed = c.countries ? c.countries.split(',') : (GEOS[c.geo]?.countries || []);
+    if (allowed.length && ctry !== 'ZZ' && !allowed.includes(ctry)) return false;
+    const delivered = db.prepare('SELECT COUNT(*) AS n FROM visits WHERE campaign_id = ? AND day = ? AND valid = 1').get(c.id, today()).n;
+    return delivered < dailyTarget(c);
+  });
+  if (!eligible.length) return res.status(204).end();
+  const c = eligible[Math.floor(Math.random() * eligible.length)];
+  const host = new URL(c.url).hostname.replace(/^www\\./, '');
+  const safeName = String(c.name).replace(/[&<>\"']/g, '');
+  const html = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif}.ad{height:100px;border:1px solid #ddd;border-radius:9px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#161616;text-decoration:none;background:#fff}.copy{min-width:0}.label{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.08em}.title{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0}.host{font-size:12px;color:#666}.cta{flex:none;border-radius:6px;background:#161616;color:white;padding:9px 11px;font-weight:700;font-size:12px}</style></head><body><a class="ad" href="/go/' + encodeURIComponent(c.slug) + '" target="_top" rel="sponsored noopener"><div class="copy"><div class="label">Sponsored</div><div class="title">' + safeName + '</div><div class="host">' + host + '</div></div><span class="cta">Visit website</span></a></body></html>';
+  res.set('Cache-Control', 'no-store').type('html').send(html);
+});
 app.get('/go/:slug', handleClick);
 app.use(express.static('public', { maxAge: '1h' }));
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
@@ -361,6 +382,7 @@ app.get('/admin', requireAdmin, (req, res) => {
     campaigns: db.prepare("SELECT c.*, u.email FROM campaigns c JOIN users u ON u.id = c.user_id WHERE c.status IN ('active','paused','out_of_credits') ORDER BY c.id DESC").all(),
     users: db.prepare('SELECT * FROM users ORDER BY id DESC LIMIT 200').all(),
     publisherApplications: db.prepare('SELECT * FROM publisher_applications ORDER BY CASE status WHEN \'pending\' THEN 0 ELSE 1 END, id DESC LIMIT 100').all(),
+    publisherScript: `${baseUrl(req)}/publisher.js`,
     link: (slug) => trackingLink(req, slug),
   }));
 });
@@ -373,7 +395,7 @@ app.post('/admin/campaigns/:id/reject', requireAdmin, (req, res) => {
   res.redirect('/admin');
 });
 app.post('/admin/publishers/:id/approve', requireAdmin, (req, res) => {
-  db.prepare("UPDATE publisher_applications SET status = 'approved', reviewed_at = ? WHERE id = ? AND status = 'pending'").run(now(), Number(req.params.id));
+  db.prepare("UPDATE publisher_applications SET status = 'approved', publisher_key = COALESCE(publisher_key, ?), reviewed_at = ? WHERE id = ? AND status = 'pending'").run(randomBytes(24).toString('base64url'), now(), Number(req.params.id));
   res.redirect('/admin');
 });
 app.post('/admin/publishers/:id/reject', requireAdmin, (req, res) => {
