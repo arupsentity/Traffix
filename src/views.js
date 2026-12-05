@@ -56,7 +56,7 @@ export function home(user) {
     <p class="eyebrow">A PLACE FOR WEBSITES TO GROW TOGETHER</p>
     <h1>Good websites<br>should <span class="hl">find each other.</span></h1>
     <p class="lead">Who Send You brings website owners and publishers together. Businesses can introduce their websites to new audiences. Publishers can earn from the space they make available.</p>
-    <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">I want more visitors</a><a class="btn ghost lg" href="/pricing">See pricing</a></div>
+    <div class="row"><a class="btn lg" href="${user ? '/app/campaigns/new' : '/signup'}">I want more visitors</a><a class="btn ghost lg" href="/publishers">I have a website</a></div>
     <p class="muted small">Already have a website? <a href="/publishers">Become a publisher partner</a></p>
   </div>
   <div class="hero-card" aria-hidden="true">
@@ -74,6 +74,8 @@ export function home(user) {
   <div><strong>03</strong><span>Referral visit tracking</span></div>
   <div><strong>04</strong><span>Transparent credit ledger</span></div>
 </div></section>
+
+<section class="section audience-section"><div class="wrap"><p class="eyebrow center">Choose your side</p><h2 class="center">One platform. Two ways to grow.</h2><div class="audience-cards"><article class="audience-card advertiser-card reveal"><span class="audience-label">FOR ADVERTISERS</span><h3>Want more people to discover your website?</h3><p>Tell us about your website, choose the audience you want to reach and follow the visits your campaign receives.</p><ul><li>Share the page you want people to visit</li><li>Set your campaign budget</li><li>See visits and campaign activity</li></ul><a class="text-link" href="/signup">Promote my website ↗</a></article><article class="audience-card publisher-card reveal"><span class="audience-label">FOR PUBLISHERS</span><h3>Have a website people already visit?</h3><p>Make selected space available for useful website recommendations and earn from your audience through approved placements.</p><ul><li>Tell us about your website</li><li>Choose suitable placement space</li><li>Follow activity and earnings</li></ul><a class="text-link" href="/publishers">Become a publisher ↗</a></article></div></div></section>
 
 <section id="how" class="section"><div class="wrap">
   <p class="eyebrow center">How it works</p><h2 class="center">Two sides. One simple idea.</h2>
