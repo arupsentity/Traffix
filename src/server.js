@@ -390,4 +390,4 @@ app.use('/api/v1', api);
 app.use((req, res) => res.status(404).send(v.notFound(req.user)));
 app.use((err, req, res, _next) => { console.error(err); res.status(500).send('Something went wrong.'); });
 
-app.listen(PORT, () => console.log(`Traffix running on http://localhost:${PORT}`));
+// Vercel imports the Express app as a serverless function. Keep the local listener for development only.\nif (!process.env.VERCEL) app.listen(PORT, () => console.log(`Traffix running on http://localhost:${PORT}`));\n\nexport default app;
