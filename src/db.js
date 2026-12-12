@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-const file = resolve(process.env.DATABASE_PATH || 'data/traffix.db');
+// Vercel's deployment filesystem is read-only. /tmp is writable but ephemeral; use a managed database for durable production data.\nconst defaultDatabasePath = process.env.VERCEL ? '/tmp/traffix.db' : 'data/traffix.db';\nconst file = resolve(process.env.DATABASE_PATH || defaultDatabasePath);
 mkdirSync(dirname(file), { recursive: true });
 
 export const db = new DatabaseSync(file);
